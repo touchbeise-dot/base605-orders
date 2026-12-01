@@ -93,7 +93,20 @@ html,body,button,a,label,input,select,textarea,summary{touch-action:manipulation
 .code{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .pill{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:var(--red-soft);color:var(--red)}
 .pill.g{background:var(--pine-soft);color:var(--pine)}
-.saved{margin-left:auto;font-size:13px;color:var(--muted)}
+.optbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 2px 2px}
+.optbar .ol{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-right:2px}
+.optbar button{font:inherit;font-size:14px;font-weight:700;border-radius:999px;padding:7px 13px;border:1px solid #e6ddd3;background:#fff;color:#4e4842;cursor:pointer}
+.optbar button.on{background:#24201c;color:#fff;border-color:#24201c}
+.optbar button.fin::after{content:" ★";color:#e0a32e}
+.optbar button.add{color:#b3202e;border:1.5px dashed #e3b4b8;background:none}
+.optbar button.act{font-size:13px;padding:6px 11px}
+.optbar button.act.go{background:#1E6B3A;color:#fff;border-color:#1E6B3A}
+.saved{margin-left:auto;font-size:13px;color:var(--muted);font:inherit;font-size:13px;font-weight:700;border:0;background:none;padding:0;cursor:pointer;white-space:nowrap}
+.redbar .saved{display:inline-flex!important;align-items:center;gap:4px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:5px 11px}
+.redbar .saved[data-s="saved"]{background:#e6f4ea;border-color:#e6f4ea;color:#1E6B3A}
+.redbar .saved[data-s="dirty"]{background:#fff;border-color:#fff;color:#a3122a}
+.redbar .saved[data-s="err"]{background:#ffd9d9;border-color:#ffd9d9;color:#a3122a}
+.redbar .saved:empty{display:none!important}
 .stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,64px));z-index:5;background:var(--paper);padding-block:6px 10px;display:flex;justify-content:center}
 .stage .frame{position:relative;line-height:0}
 .stage{min-width:0}
@@ -259,7 +272,7 @@ details.other[open] summary::before{content:"▾ ";}
   .redbar .back{padding:6px 10px;font-size:13px;white-space:nowrap}
   .redbar .code{font-size:18px}
   .redbar .pill{font-size:10px;padding:3px 7px;white-space:nowrap}
-  .redbar .saved{display:none}
+  .redbar .pill{display:none}
   .redbar .undo{margin-left:auto;gap:4px}
   .redbar .undo .ib{min-width:34px;height:32px;font-size:16px}
   .sheeth{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:2;background:var(--paper);border:0;width:calc(100% + 28px);margin:0 -14px;padding:10px 16px 8px;font:inherit;color:var(--ink);cursor:pointer}
@@ -454,7 +467,7 @@ details.oact .obtns{margin-top:8px}
   <div class="wrap topin">
     <div class="brand">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--pine)" d="M12 11c-2-4-6-6-9-5 2 1 2 3 1 4 2 0 3 1 3 3 1-1 3-2 5-2Zm0 0c2-4 6-6 9-5-2 1-2 3-1 4-2 0-3 1-3 3-1-1-3-2-5-2Z"/><circle cx="9.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="14.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="12" cy="19" r="2.6" fill="var(--red)"/></svg>
-      base605 <small>Tag editor <span style="font-size:11px;opacity:.55">v18e</span></small>
+      base605 <small>Tag editor <span style="font-size:11px;opacity:.55">v18h</span></small>
     </div>
     <a class="toapp" href="../" aria-label="Back to the order app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Order app</a>
     <nav class="tabs" role="tablist">
@@ -494,9 +507,10 @@ details.oact .obtns{margin-top:8px}
         <button class="back" id="btnBack" type="button">← Designs</button>
         <span class="code" id="edCode">SP14</span>
         <span class="pill" id="edTier">Standard ₱250</span>
-        <span class="saved" id="edSaved"></span>
+        <button type="button" class="saved" id="edSaved" aria-live="polite"></button>
         <button class="ib lnk" type="button" id="btnLink" hidden aria-label="Link to an order">🔗</button><span class="undo"><button class="ib" type="button" id="btnUndo" aria-label="Undo" title="Undo (Ctrl/⌘ Z)" disabled>↶</button><button class="ib" type="button" id="btnRedo" aria-label="Redo" title="Redo (Ctrl/⌘ Shift Z)" disabled>↷</button></span>
       </div>
+      <div class="optbar" id="optBar" hidden></div>
       <aside class="layers" id="layersBox" aria-label="Layers">
         <div class="lhead"><b>Layers</b><div class="addwrap"><button class="addbtn" id="addLayer" type="button">＋ Add</button>
           <div class="addmenu" id="addMenu" hidden><button type="button" data-add="free">Text box</button><button type="button" data-add="to">“To” line</button><button type="button" data-add="greet">Greeting</button></div></div></div>
@@ -1043,15 +1057,20 @@ var wdb=(function(){
   var cache={},subs=[],timer=0;
   function list(){return Object.keys(cache).map(function(id){var d=Object.assign({},cache[id]);d.id=id;return d}).sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0)})}
   function emit(){var docs=list().map(function(d){return{id:d.id,data:function(){var x=Object.assign({},d);delete x.id;return x}}});subs.forEach(function(s){s({docs:docs})})}
-  function pull(){return apiGet("only=drafts").then(function(j){cache=j.drafts||{};emit()})}
+  var pending={};
+  function pull(){return apiGet("only=drafts").then(function(j){var srv=j.drafts||{},next={};
+    Object.keys(srv).forEach(function(id){var l=cache[id],r=srv[id];next[id]=(l&&(pending[id]||(l.updatedAt||0)>(r.updatedAt||0)))?l:r});
+    Object.keys(cache).forEach(function(id){if(!next[id]&&pending[id])next[id]=cache[id]});cache=next;emit()})}
+  function putLocal(id,body){cache[id]=body;emit()}
   var coll={
     doc:function(id){return{
-      set:function(body){cache[id]=body;emit();return apiPost({action:"draft_set",id:id,body:body})},
+      set:function(body){cache[id]=body;emit();pending[id]=(pending[id]||0)+1;var done=function(){pending[id]--;if(pending[id]<=0)delete pending[id]};
+        return apiPost({action:"draft_set",id:id,body:body}).then(function(r){done();return r},function(e){done();throw e})},
       get:function(){return Promise.resolve({exists:!!cache[id],data:function(){return Object.assign({},cache[id])}})},
       delete:function(){delete cache[id];emit();return apiPost({action:"draft_del",id:id})}}},
     orderBy:function(){return coll},limit:function(){return coll},
     onSnapshot:function(cb,err){subs.push(cb);emit();if(!timer)timer=setInterval(function(){if(!document.hidden)pull().catch(function(){})},20000);return function(){}}};
-  return{pull:pull,collection:function(){return coll}};
+  return{pull:pull,putLocal:putLocal,collection:function(){return coll}};
 })();
 var dbP=SCRIPT_URL?wdb.pull().then(function(){return wdb},function(){return null}):Promise.resolve(null);
 var dlP=Promise.resolve(null);
@@ -1149,13 +1168,15 @@ function openEditor(code,draft){
   var st0=draft?JSON.parse(JSON.stringify(stateOf(draft))):freshState(),card=cardFor(code,st0);sel=-1;
   cur={code:code,card:card,state:st0,
     draftId:draft?draft.id:null,customer:draft?draft.customer||"":"",note:draft?draft.note||"":"",status:draft?draft.status||"draft":"draft",
-    unlocked:draft&&draft.unlocked?Object.assign({},draft.unlocked):{},dirty:false,bg:null,createdAt:draft?draft.createdAt:null,order:draft&&draft.order?draft.order:null};
+    unlocked:draft&&draft.unlocked?Object.assign({},draft.unlocked):{},dirty:false,bg:null,createdAt:draft?draft.createdAt:null,order:draft&&draft.order?draft.order:null,savedAt:draft&&draft.updatedAt||null,
+    opts:draft&&draft.opts&&draft.opts.length>1?JSON.parse(JSON.stringify(draft.opts)):null,opt:draft&&draft.opts&&draft.opts.length>1?Math.min(draft.opt||0,draft.opts.length-1):0,final:draft&&draft.opts&&draft.opts.length>1&&draft.final!=null?draft.final:null};
+  setTimeout(renderOptBar,0);
   $("edCode").textContent=isUp(code)?"Upload":code;setTimeout(syncLink,0);
   var T=TIERS[card.tier];$("edTier").textContent=T.name+" "+T.price;$("edTier").className="pill"+(card.tier==="standard"?"":" g");
   $("tierNote").textContent=T.note;
   $("cust").value=cur.customer;$("note").value=cur.note;
   $("subNote").hidden=!SUBS[code];$("subNote").textContent=SUBS[code]||"";
-  $("edSaved").textContent=cur.draftId?(cur.order&&cur.order.no?"Order "+cur.order.no+" · saved":"Saved"):"";
+  saveUI("saved");
   if(!(draft&&draft.order&&octx&&String(octx.order.id)===String(draft.order.id)))octx=null;
   $("btnBack").textContent=octx?"← Orders":"← Designs";$("custBox").hidden=!!octx;
   selKind=null;sel=-1;msel=[];pickMode=false;guides=[];mtool=null;var di=-1;cur.card.layers.forEach(function(l,i){if(di<0&&l.role==="n"&&editable(i))di=i});if(di<0)cur.card.layers.forEach(function(l,i){if(di<0&&l.role!=="d"&&editable(i))di=i});
@@ -1312,6 +1333,7 @@ function replaceBg(){if(!cur)return;var L=cur.card.w>=cur.card.h?"L":"P";
   pickImage(function(img,name){fitSheet(img,name,{title:"New background",sub:"Names, greetings and all your text stay as they are.",orient:L},function(id){if(!cur)return;
     cur.state.bgArt=id;delete cur.state.bgX;delete cur.state.bgY;cur.state.bgScale=1;cur.state.dc=null;markDirty();schedule();rebuildDesign();renderTools();toast("Background replaced · your text didn't change")})})}
 function origBg(){if(!cur||!cur.state.bgArt)return;delete cur.state.bgArt;markDirty();schedule();renderTools();toast("Back to the original background")}
+$("edSaved").onclick=function(){if(!cur||!cur.draftId)return;if(cur.dirty||$("edSaved").dataset.s==="err")flushSave(true);else toast("Already saved ✓ — this is the version proofs and the Cutter will use")};
 $("moreBtns").addEventListener("click",function(e){var bi=e.target.closest("button[data-img]");if(bi){var k=bi.dataset.img;if(k==="logo")addLogo();else if(k==="bg")replaceBg();else origBg();return}
   var b=e.target.closest("button[data-add]");if(!b||b.disabled)return;mtool="edit";addExtra(b.dataset.add);renderTools()});
 $("toolRow").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(!b)return;var t=b.dataset.t;
@@ -1514,7 +1536,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("pv").hi
   if(view==="ed"&&(e.key==="Delete"||e.key==="Backspace")&&selKind==="text"&&sel>=0){var t=e.target;if(t&&(t.tagName==="TEXTAREA"||t.tagName==="INPUT"||t.tagName==="SELECT"||t.isContentEditable))return;e.preventDefault();deleteLayer(sel)}});
 document.addEventListener("keydown",function(e){if(view!=="ed"||!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=="z")return;
   var t=e.target,typing=t&&(t.tagName==="TEXTAREA"||t.tagName==="INPUT");if(typing)return;e.preventDefault();histGo(e.shiftKey?1:-1)});
-function markDirty(){if(!cur)return;histNote();setTimeout(updUndo,0);cur.dirty=true;if(cur.draftId){$("edSaved").textContent="Saving…";clearTimeout(saveTimer);saveTimer=setTimeout(flushSave,8000)}else $("edSaved").textContent="Not saved"}
+function markDirty(){if(!cur)return;histNote();setTimeout(updUndo,0);cur.dirty=true;if(cur.draftId){saveUI("dirty");clearTimeout(saveTimer);saveTimer=setTimeout(flushSave,8000)}else $("edSaved").textContent="Not saved"}
 /* fewer saves = fewer Cloudflare writes (free plan allows ~1,000 a day). Still saves on Next tag, Back, proof, and when you leave the app. */
 document.addEventListener("visibilitychange",function(){if(document.hidden&&cur&&cur.dirty&&cur.draftId){clearTimeout(saveTimer);flushSave()}});
 $("cust").addEventListener("input",function(e){cur.customer=e.target.value;markDirty()});
@@ -1678,14 +1700,19 @@ function fallback(name,blob){
 $("btnPreview").onclick=function(){if(!cur)return;var c=cur;
   renderFile(c.code,c.state,"preview").then(function(b){previewThen("Draft image · "+c.code,"base605_"+c.code+(slug(c.customer)?"_"+slug(c.customer):"")+"_draft.png",b)}).catch(function(){toast("Couldn't make the image. Try again.")})};
 $("btnPrint").onclick=function(){if(!cur)return;var c=cur;
+  if(c.opts&&c.opts.length>1&&c.final!==c.opt){toast(c.final==null?"This tag has options. Tap ★ Use … as final first.":"You're on option "+optLetter(c.opt)+". Tap "+optLetter(c.final)+" (the final one) to print it.");return}
   renderFile(c.code,c.state,"print").then(function(b){return offer(c.code+(slug(c.customer)?"_"+slug(c.customer):"")+".png",b)}).then(function(){if(c.draftId){c.status="printed";patchDraft(c.draftId,{status:"printed"})}}).catch(function(){toast("Couldn't make the print file. Try again.")})};
 
 /* ---------- drafts store ---------- */
 var saveChain={};
 function docOf(c){var o={code:c.code,customer:c.customer||"",note:c.note||"",status:c.status||"draft",layers:c.state.layers,extra:c.state.extra||[],bgScale:c.state.bgScale||1,paper:c.state.paper||null,dc:c.state.dc||null,bgX:c.state.bgX||0,bgY:c.state.bgY||0,bgArt:c.state.bgArt||null,logos:c.state.logos||[],unlocked:c.unlocked,
-  createdAt:c.createdAt||Date.now(),updatedAt:Date.now()};if(c.order)o.order=c.order;return o}
+  createdAt:c.createdAt||Date.now(),updatedAt:Date.now()};if(c.order)o.order=c.order;
+  if(c.opts&&c.opts.length>1){if(c===cur)syncOptText();c.opts[c.opt]=lookOf(c.state);o.opts=JSON.parse(JSON.stringify(c.opts));o.opt=c.opt;o.final=c.final==null?null:c.final}else{o.opts=null;o.final=null;o.opt=0}
+  return o}
 function writeDraft(id,body){
   if(useLocal||!db){var a=lsGet().filter(function(d){return d.id!==id});body.id=id;a.unshift(body);lsSet(a);drafts=a;renderDrafts();return Promise.resolve()}
+  /* show the newest version right away (proofs, print files and Cutter use it), then save it online */
+  if(db===wdb){var b2=Object.assign({},body);wdb.putLocal(id,b2)}
   var prev=saveChain[id]||Promise.resolve();
   var p=prev.catch(function(){}).then(function(){return db.collection("drafts").doc(id).set(body)});
   saveChain[id]=p;return p;
@@ -1698,12 +1725,49 @@ function newId(){return "d"+Date.now().toString(36)+Math.random().toString(36).s
 $("btnSave").onclick=function(){if(!cur)return;
   if(!cur.draftId){cur.draftId=newId();cur.createdAt=Date.now()}
   flushSave(true)};
+/* ---------- design options per tag (A, B, C…): same text, different font/colors/layout ---------- */
+var LOOK_KEYS=["layers","extra","bgScale","bgX","bgY","paper","dc","bgArt","logos"];
+function lookOf(st){var o={};LOOK_KEYS.forEach(function(k){if(st[k]!==undefined)o[k]=st[k]});return JSON.parse(JSON.stringify(o))}
+function optLetter(j){return String.fromCharCode(65+j)}
+/* the version that gets printed: the chosen option (or the only one) */
+function finalView(d){if(!d||!d.opts||d.opts.length<2)return d;if(d.final==null||!d.opts[d.final])return null;return Object.assign({},d,d.opts[d.final])}
+function optionViews(d){if(!d||!d.opts||d.opts.length<2)return [{d:d,tag:""}];return d.opts.map(function(lk,j){return{d:Object.assign({},d,lk),tag:optLetter(j)}})}
+/* names & greetings stay the same in every option */
+function syncOptText(){if(!cur||!cur.opts)return;var L=cur.state.layers||{},E=cur.state.extra||[];
+  cur.opts.forEach(function(o,j){if(j===cur.opt)return;o.layers=o.layers||{};Object.keys(L).forEach(function(li){var a=L[li];if(!a)return;var b=o.layers[li]=Object.assign({},o.layers[li]||{});
+      if("text" in a)b.text=a.text;else delete b.text;if(a.hidden)b.hidden=true;else delete b.hidden});
+    var oe=o.extra||[];if(oe.length===E.length)o.extra=oe.map(function(x,i){return Object.assign({},x,{text:E[i].text})});else o.extra=JSON.parse(JSON.stringify(E))})}
+function applyLook(lk){LOOK_KEYS.forEach(function(k){delete cur.state[k]});Object.assign(cur.state,JSON.parse(JSON.stringify(lk)));
+  cur.state.layers=cur.state.layers||{};cur.state.extra=cur.state.extra||[];cur.state.logos=cur.state.logos||[];if(!cur.state.bgScale)cur.state.bgScale=1;
+  cur.card=cardFor(cur.code,cur.state);sel=-1;selKind=null;selLogo=-1;msel=[];buildFields();ensureFonts(cur.card,"",cur.state).then(schedule);schedule();histReset()}
+function renderOptBar(){var b=$("optBar");if(!b)return;if(!cur||!cur.draftId){b.hidden=true;return}b.hidden=false;b.textContent="";
+  var lab=document.createElement("span");lab.className="ol";lab.textContent="OPTIONS";b.appendChild(lab);
+  var n=cur.opts?cur.opts.length:1;
+  for(var j=0;j<n;j++)(function(j){var x=document.createElement("button");x.type="button";x.textContent=optLetter(j);
+    x.className=(j===(cur.opts?cur.opt:0)?"on":"")+(cur.opts&&cur.final===j?" fin":"");x.onclick=function(){switchOpt(j)};b.appendChild(x)})(j);
+  var add=document.createElement("button");add.type="button";add.className="add";add.textContent="＋ Copy as new";add.onclick=addOpt;b.appendChild(add);
+  if(cur.opts&&n>1){var L=optLetter(cur.opt);
+    if(cur.final!==cur.opt){var f=document.createElement("button");f.type="button";f.className="act go";f.textContent="★ Use "+L+" as final";f.onclick=setFinalOpt;b.appendChild(f)}
+    var dl=document.createElement("button");dl.type="button";dl.className="act";dl.textContent="Delete "+L;dl.onclick=delOpt;b.appendChild(dl)}}
+function addOpt(){if(!cur||!cur.draftId)return;if(!cur.opts){cur.opts=[lookOf(cur.state)];cur.opt=0;cur.final=null}
+  if(cur.opts.length>=6){toast("6 options is the most for one tag.");return}
+  syncOptText();cur.opts[cur.opt]=lookOf(cur.state);cur.opts.push(lookOf(cur.state));cur.opt=cur.opts.length-1;
+  markDirty();renderOptBar();toast("Option "+optLetter(cur.opt)+" made — change fonts, colors or layout. Tap "+optLetter(0)+" to go back anytime.")}
+function switchOpt(j){if(!cur||!cur.opts||j===cur.opt||!cur.opts[j])return;syncOptText();cur.opts[cur.opt]=lookOf(cur.state);cur.opt=j;applyLook(cur.opts[j]);markDirty();renderOptBar()}
+function setFinalOpt(){if(!cur||!cur.opts)return;cur.final=cur.opt;markDirty();renderOptBar();toast("Option "+optLetter(cur.opt)+" is the final one · only this one gets printed")}
+function delOpt(){if(!cur||!cur.opts||cur.opts.length<2)return;var b=$("optBar").querySelector(".act:not(.go)");
+  if(!b||b.dataset.sure!=="1"){if(b){b.dataset.sure="1";b.textContent="Tap again to delete "+optLetter(cur.opt)}return}
+  syncOptText();var gone=cur.opt;cur.opts.splice(gone,1);if(cur.final===gone)cur.final=null;else if(cur.final!=null&&cur.final>gone)cur.final--;
+  cur.opt=Math.max(0,gone-1);if(cur.opts.length<2){var only=cur.opts[0];cur.opts=null;cur.opt=0;cur.final=null;applyLook(only)}else applyLook(cur.opts[cur.opt]);
+  markDirty();renderOptBar();toast("Option deleted · Undo won't bring it back, but nothing else changed")}
+/* save status pill in the editor's red bar: ✓ Saved 10:21 / Save / Saving… / Not saved — tap to save now */
+function saveUI(st){var b=$("edSaved");if(!b)return;if(!cur||!cur.draftId){b.textContent="";b.removeAttribute("data-s");return}
+  b.dataset.s=st;b.textContent=st==="saved"?"✓ Saved "+(cur.savedAt?new Date(cur.savedAt).toLocaleTimeString("en-PH",{hour:"numeric",minute:"2-digit"}):""):st==="dirty"?"Save":st==="saving"?"Saving…":"Not saved · tap"}
 function flushSave(announce){
-  clearTimeout(saveTimer);if(!cur||!cur.draftId)return;var c=cur,body=docOf(c);
-  $("edSaved").textContent="Saving…";
-  if(announce)toast("Draft saved");
-  writeDraft(c.draftId,body).then(function(){c.dirty=false;if(cur===c)$("edSaved").textContent="Saved"},
-    function(e){if(cur===c)$("edSaved").textContent="Not saved";toast(e&&e.code==="quota_exceeded"?"The drafts list is full. Delete old drafts, then save again.":"Couldn't save the draft. Try again.")});
+  clearTimeout(saveTimer);if(!cur||!cur.draftId)return;var c=cur,body=docOf(c);c.lastBody=body;
+  saveUI("saving");
+  writeDraft(c.draftId,body).then(function(){if(c.lastBody===body)c.dirty=false;c.savedAt=Date.now();if(cur===c)saveUI(c.dirty?"dirty":"saved");if(announce)toast("Saved ✓ — this is the version proofs and the Cutter will use")},
+    function(e){if(cur===c)saveUI("err");toast(e&&e.code==="quota_exceeded"?"The drafts list is full. Delete old drafts, then save again.":"Couldn't save the draft. Try again.")});
 }
 
 var fStatus="todo";
@@ -1770,7 +1834,7 @@ $("btnBatch").onclick=function(){
   (function next(){
     if(i>=list.length){bt.textContent="Zipping…";zip.generateAsync({type:"blob"}).then(function(b){
       var d=new Date();return offer("base605_print_"+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+".zip",b)}).then(function(){list.forEach(function(d){patchDraft(d.id,{status:"printed"})});toast(list.length+" draft"+(list.length===1?"":"s")+" moved to Printed");renderDrafts()},renderDrafts);return}
-    var d=list[i++];bt.textContent="Building "+i+" of "+list.length+"…";
+    var d=finalView(list[i])||list[i];i++;bt.textContent="Building "+i+" of "+list.length+"…";
     renderFile(d.code,stateOf(d),"print").then(function(b){
       var base=d.code+(slug(d.customer)?"_"+slug(d.customer):""),fn=base,k=2;while(used[fn])fn=base+"-"+(k++);used[fn]=1;zip.file(fn+".png",b)}).then(next,next)})();
 };
@@ -2141,15 +2205,16 @@ function shortDate(iso){if(!iso)return"—";var p=iso.split("-").map(Number);ret
 function sheetOrder(ids){return ids.map(function(id,i){var d=draftById(id),P=d&&CARDS[d.code]&&CARDS[d.code].orient==="P";return{id:id,i:i,p:P?0:1}}).sort(function(a,b){return a.p-b.p||a.i-b.i}).map(function(x){return x.id})}
 function makeProof(){
   if(!octx)return;flushIfDirty();var o=octx.order,ci=codeItems(o);
-  var ids=sheetOrder(octx.ids),ds=ids.map(draftById);if(ds.some(function(d){return !d})){toast("Still saving. Try again in a moment.");return}
+  var ids=sheetOrder(octx.ids),ds0=ids.map(draftById);if(ds0.some(function(d){return !d})){toast("Still saving. Try again in a moment.");return}
+  var views=[];ds0.forEach(function(d,i){optionViews(d).forEach(function(v){views.push({d:v.d,n:(i+1)+v.tag,multi:!!v.tag,base:d})})});var ds=views.map(function(v){return v.d}),hasOpts=views.some(function(v){return v.multi});
   var miss=ci.filter(function(it){return !CARDS[icode(it)]}).map(function(it){return icode(it)});
   toast(miss.length?"Making the proof sheet · "+miss.join(", ")+" left out (no template)":"Making the proof sheet…");
   var uiFonts=document.fonts?Promise.all(["500 11px Inter","700 12px Inter","800 19px Inter"].map(function(f){return document.fonts.load(f).catch(function(){})})):Promise.resolve();
   Promise.all([Promise.all(ds.map(cardCanvas)),uiFonts]).then(function(r){var cs=r[0];
     var S=1080/390,F="Inter, -apple-system, system-ui, sans-serif",RED="#922B2C",ORG="#F9A75D",INK="#1D1A18",MUTE="#6E6662",PINE="#1E6B3A",CR="#C8102E";
     var Wu=390,PAD=18,INNER=Wu-2*PAD,GAP=16;
-    var items=ds.map(function(d,i){var it=itemOf(d,o),card=CARDS[d.code];return{d:d,c:cs[i],it:it,P:card.orient==="P",n:i+1,tier:TIERS[card.tier]?TIERS[card.tier].name:""}});
-    var P=items.filter(function(t){return t.P}),L=items.filter(function(t){return !t.P}),n=items.length;
+    var items=ds.map(function(d,i){var it=itemOf(views[i].base,o),card=CARDS[d.code];return{d:d,c:cs[i],it:it,P:card.orient==="P",n:views[i].n,multi:views[i].multi,tier:TIERS[card.tier]?TIERS[card.tier].name:""}});
+    var P=items.filter(function(t){return t.P}),L=items.filter(function(t){return !t.P}),n=items.length,nd=ds0.length;
     var pw,lw;if(n===1){pw=170;lw=330}else if(n===2){if(!P.length||!L.length){pw=150;lw=300}else{pw=112;lw=270}}else{pw=P.length>=3?100:130;lw=172}
     var per=pw<=100?3:2,perL=lw>200?1:2;if(perL===2)lw=(INNER-14)/2;
     /* portrait + landscape on one sheet: draw every tag at the same real size (a portrait tag is just a landscape tag turned on its side) */
@@ -2170,10 +2235,10 @@ function makeProof(){
     x.fillStyle=RED;x.fillRect(0,0,Wu,66);x.fillStyle=ORG;x.fillRect(0,66,Wu,3);
     x.textBaseline="alphabetic";x.textAlign="left";x.fillStyle=ORG;x.font="800 9.5px "+F;if("letterSpacing" in x)x.letterSpacing="1.1px";x.fillText("DRAFT FOR APPROVAL",14,26);if("letterSpacing" in x)x.letterSpacing="0px";
     x.fillStyle="#fff";x.font="800 19px "+F;x.fillText(fit(x,o.customer||"",Wu-150),14,52);
-    var tags=items.reduce(function(a,t){return a+(Number(t.it.pieces)||0)},0);
-    x.textAlign="right";x.font="700 14px "+F;x.fillText("#"+pad4(o.no),Wu-14,36);x.fillStyle=ORG;x.font="500 10.5px "+F;x.fillText(n+" design"+(n===1?"":"s")+(tags?" · "+tags+" tags":""),Wu-14,52);
+    var tags=items.reduce(function(a,t){return a+(t.multi&&!/A$/.test(t.n)?0:(Number(t.it.pieces)||0))},0);
+    x.textAlign="right";x.font="700 14px "+F;x.fillText("#"+pad4(o.no),Wu-14,36);x.fillStyle=ORG;x.font="500 10.5px "+F;x.fillText(nd+" design"+(nd===1?"":"s")+(tags?" · "+tags+" tags":""),Wu-14,52);
     // money chips
-    var tot=Number(o.total)||items.reduce(function(a,t){return a+(Number(t.it.line)||0)},0),paid=Number(o.paid)||0;
+    var tot=Number(o.total)||items.reduce(function(a,t){return a+(t.multi&&!/A$/.test(t.n)?0:(Number(t.it.line)||0))},0),paid=Number(o.paid)||0;
     var chips=[["Total",peso(tot),"#F6EFEB",MUTE,INK],["Paid",peso(paid),"#EEF5EF",PINE,PINE],["Balance",peso(Math.max(0,tot-paid)),"#FBE9EA",CR,CR],["Release",shortDate(o.releaseDate),"#F6EFEB",MUTE,INK]];
     var cwid=(INNER-21)/4;chips.forEach(function(c,i){var cx=PAD+i*(cwid+7),cy=83;x.fillStyle=c[2];rr(x,cx,cy,cwid,44,9);x.fill();
       x.textAlign="left";x.fillStyle=c[3];x.font="500 10px "+F;x.fillText(c[0],cx+9,cy+17);x.fillStyle=c[4];x.font="800 13px "+F;x.fillText(fit(x,c[1],cwid-14),cx+9,cy+35)});
@@ -2185,13 +2250,13 @@ function makeProof(){
       if(up){x.font="800 7.5px "+F;var tw=x.measureText("UPDATED").width+10;x.fillStyle="#FBEBD2";rr(x,ix+L2.iw-tw-4,iy+4,tw,13,6.5);x.fill();x.fillStyle="#9A5B00";x.textAlign="center";x.fillText("UPDATED",ix+L2.iw-4-tw/2,iy+13.5)}
       var cy=iy+L2.ih+6,cx=L2.center?L2.cx+(L2.cw-Math.min(L2.cw,Math.max(L2.iw,80)))/2:L2.cx,cwid2=L2.center?Math.min(L2.cw,Math.max(L2.iw,80)):L2.cw;
       cx=L2.cx;cwid2=L2.cw;
-      x.fillStyle=INK;x.beginPath();x.arc(cx+8.5,cy+8.5,8.5,0,Math.PI*2);x.fill();x.fillStyle="#fff";x.font="800 10px "+F;x.textAlign="center";x.fillText(String(t.n),cx+8.5,cy+12);
-      x.textAlign="left";x.fillStyle=INK;x.font="700 12px "+F;x.fillText(dispCode(t.d.code),cx+22,cy+12.5);
+      x.font="800 10px "+F;var nw=Math.max(17,x.measureText(String(t.n)).width+9);x.fillStyle=t.multi?CR:INK;rr(x,cx,cy,nw,17,8.5);x.fill();x.fillStyle="#fff";x.textAlign="center";x.fillText(String(t.n),cx+nw/2,cy+12);
+      x.textAlign="left";x.fillStyle=INK;x.font="700 12px "+F;x.fillText(dispCode(t.d.code)+(t.multi?" · option "+String(t.n).slice(-1):""),cx+nw+5,cy+12.5);
       var price=Number(t.it.line)||0;x.font="500 11px "+F;x.fillText((t.it.pieces?t.it.pieces+" pcs":"")+(price?" · "+peso(price):""),cx,cy+29);
       x.fillStyle=MUTE;x.font="500 10.5px "+F;capLines(t,cwid2).forEach(function(l,li){x.fillText(l,cx,cy+44+li*14)})});
     // reply strip
     var ry=Hu-44-16;x.fillStyle=PINE;rr(x,PAD,ry,INNER,44,11);x.fill();x.fillStyle="#fff";x.textAlign="left";
-    var ex="e.g. “"+Math.min(n,3)+": Lolo Ben & Lola Fe”";
+    var fo=items.filter(function(t){return t.multi})[1];var ex=fo?"For options, reply the one you like, e.g. “"+fo.n+"”":"e.g. “"+Math.min(nd,3)+": Lolo Ben & Lola Fe”";
     x.font="800 11px "+F;var b1="Reply “approved”";x.fillText(b1,PAD+11,ry+18);var bw=x.measureText(b1+" ").width;x.font="500 11px "+F;x.fillText(fit(x,"or the number + change,",INNER-22-bw),PAD+11+bw,ry+18);x.fillText(fit(x,ex,INNER-22),PAD+11,ry+33);
     return blobOf(cv2)}).then(function(b){
       var first=String(o.customer||"").replace(/^@/,"").trim().split(/\s+/)[0].replace(/[^\w-]+/g,"")||"order";
@@ -2209,7 +2274,9 @@ function sendToCutter(){
 }
 function sendDraftsToCutter(o,ds,pre){
   if(!SCRIPT_URL){toast("Sending needs the online sync. Use Download print files instead.");return Promise.resolve(0)}
-  ds=(ds||[]).filter(function(d){return d&&CARDS[d.code]});if(!ds.length){toast("Nothing to send for this order.");return Promise.resolve(0)}
+  flushIfDirty();ds=(ds||[]).map(function(d){return d&&(draftById(d.id)||d)}).filter(function(d){return d&&CARDS[d.code]});if(!ds.length){toast("Nothing to send for this order.");return Promise.resolve(0)}
+  var noFin=ds.filter(function(d){return !finalView(d)});if(noFin.length){toast((pre||"")+"Order "+pad4(o.no)+": "+noFin.map(function(d){return dispCode(d.code)}).join(", ")+" has options — open it and tap ★ Use … as final first.");return Promise.resolve(0)}
+  ds=ds.map(finalView);
   var used={},sent=0,lab=pre||"";
   return ds.reduce(function(p,d,i){return p.then(function(){toast(lab+"Sending "+(i+1)+" of "+ds.length+"…");
     return renderFile(d.code,stateOf(d),"print").then(blobToDataURL).then(function(data){
@@ -2227,7 +2294,7 @@ function orderPrintFiles(){
   var zip=new JSZip(),used={},i=0;toast("Building print files…");
   (function next(){
     if(i>=ds.length){zip.generateAsync({type:"blob"}).then(function(b){return offer(pad4(o.no)+"_print_files.zip",b)}).then(function(){ds.forEach(function(d){patchDraft(d.id,{status:"printed"})});toast("Saved · drafts moved to Printed. Drop the files into the Cutter.")});return}
-    var d=ds[i++];renderFile(d.code,stateOf(d),"print").then(function(b){var base=pad4(o.no)+"_"+d.code,fn=base,k=2;while(used[fn])fn=base+" ("+(k++)+")";used[fn]=1;zip.file(fn+".png",b)}).then(next,next)})();
+    var d=finalView(ds[i++])||ds[i-1];renderFile(d.code,stateOf(d),"print").then(function(b){var base=pad4(o.no)+"_"+d.code,fn=base,k=2;while(used[fn])fn=base+" ("+(k++)+")";used[fn]=1;zip.file(fn+".png",b)}).then(next,next)})();
 }
 
 /* ---------- order helpers (uploads, linked drafts) ---------- */
