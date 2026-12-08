@@ -1,4 +1,16 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>/* safety net: this file belongs in /editor/. If it ever lands at the top of the site, say so loudly. */
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.cbs h3{margin:6px 0 2px;font-size:21px}.cbs-grip{width:40px;height:5px;border-radius:3px;background:#e6ddd3;margin:4px auto 10px}
+.cbs-sub{font-size:14px;color:#8f857d}.cbs-saved{display:inline-block;margin-top:8px;background:#e6f4ea;color:#1E6B3A;font-size:13px;font-weight:700;border-radius:999px;padding:5px 11px}
+.cbs-list{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.cbs-row{display:flex;gap:12px;align-items:center;border:1px solid #efe7de;border-radius:14px;padding:10px;background:#fff}
+.cbs-th{width:110px;height:110px;flex:none;display:grid;place-items:center;background:#f7f3ee;border-radius:8px;cursor:zoom-in;color:#a39a91;font-size:12px}
+.cbs-th canvas{max-width:100%;max-height:100%;box-shadow:0 1px 5px rgba(0,0,0,.15);border-radius:3px}
+.cbs-th.big{width:100%;height:auto;max-height:60vh}.cbs-row:has(.big){flex-direction:column;align-items:stretch}.cbs-th.big canvas{width:auto!important;height:auto!important;max-width:100%;max-height:58vh}
+.cbs-tx b{display:block;font-size:15px}.cbs-tx small{display:block;font-size:13px;color:#8f857d;margin-top:2px}
+.cbs-opt{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;background:#fdecc8;color:#8a5a00;border-radius:999px;padding:3px 8px}
+.cbs-go{width:100%;border:0;background:#1E6B3A;color:#fff;font:inherit;font-size:16px;font-weight:800;border-radius:14px;padding:15px;cursor:pointer}
+.cbs-no{width:100%;margin-top:8px;border:1px solid #e6ddd3;background:#fff;color:#4e4842;font:inherit;font-size:15px;font-weight:700;border-radius:14px;padding:13px;cursor:pointer}
+</style><script>/* safety net: this file belongs in /editor/. If it ever lands at the top of the site, say so loudly. */
 (function(){if(!/\/editor(\/|$)/.test(location.pathname)&&/pages\.dev$/.test(location.hostname)){document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");
 d.style.cssText="position:fixed;inset:0;z-index:9999;background:#922B2C;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;font:600 17px/1.5 -apple-system,system-ui,sans-serif";
 d.innerHTML="<b style='font-size:22px'>Oops, this is the Tag Editor file</b><p>It was uploaded to the top of the site, so it replaced the order app.</p><p>Fix: on GitHub, upload the ORDER APP index.html at the top level again, and put this file inside the <b>editor</b> folder.</p>";document.body.appendChild(d)})}})();</script></head><body>
@@ -467,7 +479,7 @@ details.oact .obtns{margin-top:8px}
   <div class="wrap topin">
     <div class="brand">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--pine)" d="M12 11c-2-4-6-6-9-5 2 1 2 3 1 4 2 0 3 1 3 3 1-1 3-2 5-2Zm0 0c2-4 6-6 9-5-2 1-2 3-1 4-2 0-3 1-3 3-1-1-3-2-5-2Z"/><circle cx="9.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="14.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="12" cy="19" r="2.6" fill="var(--red)"/></svg>
-      base605 <small>Tag editor <span style="font-size:11px;opacity:.55">v18j</span></small>
+      base605 <small>Tag editor <span style="font-size:11px;opacity:.55">v18l</span></small>
     </div>
     <a class="toapp" href="../" aria-label="Back to the order app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Order app</a>
     <nav class="tabs" role="tablist">
@@ -1003,7 +1015,19 @@ var famSpec={};
 CODES.forEach(function(c){TagRender.cardFonts(CARDS[c]).forEach(function(f){
   var s=famSpec[f.family]||(famSpec[f.family]={});s[(f.style==="italic"?1:0)+","+f.weight]=1;})});
 var linked={};
+/* fonts that come from the phone/laptop itself, not Google (Copperplate isn't a free web font) */
+var LOCAL_FAM={"Copperplate Gothic":1};
+(function(){var st=document.createElement("style");st.textContent=
+  '@font-face{font-family:"Copperplate Gothic";font-weight:300;src:local("Copperplate-Light"),local("Copperplate Light"),local("Copperplate Gothic Light"),local("CopperplateGothic-Light")}'+
+  '@font-face{font-family:"Copperplate Gothic";font-weight:400;src:local("Copperplate"),local("Copperplate-Regular"),local("Copperplate Gothic Light"),local("CopperplateGothic-Light"),local("Copperplate Gothic Bold")}'+
+  '@font-face{font-family:"Copperplate Gothic";font-weight:700;src:local("Copperplate-Bold"),local("Copperplate Bold"),local("Copperplate Gothic Bold"),local("CopperplateGothic-Bold")}';
+  document.head.appendChild(st)})();
+var copperWarned=false;
+function checkLocalFont(fam){if(!LOCAL_FAM[fam]||!document.fonts||!document.fonts.load)return Promise.resolve(true);
+  var warn=function(){if(!copperWarned){copperWarned=true;toast("Copperplate isn't on this device — use the iPhone or a Mac for this tag.")}return false};
+  return document.fonts.load('700 40px "'+fam+'"',"AB").then(function(f){return f&&f.length>0?true:warn()},warn)}
 function linkFamily(fam){
+  if(LOCAL_FAM[fam])return linked[fam]||(linked[fam]=checkLocalFont(fam));
   if(linked[fam])return linked[fam];
   var spec;
   if(GF_AXES[fam]){spec=GF_AXES[fam].axes+"@"+GF_AXES[fam].tuples.join(";")}
@@ -1017,7 +1041,7 @@ function linkFamily(fam){
 var FONT_CHOICES=[
   ["Script",[["Great Vibes",400],["Dancing Script",600],["Pacifico",400],["Sacramento",400],["Allura",400],["Parisienne",400],["Satisfy",400],["Alex Brush",400],["Caveat",600],["Mynerve",400]]],
   ["Serif",[["Playfair Display",600],["Cormorant Garamond",600],["DM Serif Display",400],["Lora",600],["Libre Baskerville",400],["Noto Serif",600]]],
-  ["Bold",[["Anton",400],["Oswald",700],["Bebas Neue",400]]],
+  ["Bold",[["Anton",400],["Oswald",700],["Bebas Neue",400],["Copperplate Gothic",700]]],
   ["Sans",[["Montserrat",600],["Poppins",600],["Quicksand",600],["Nunito",700],["Josefin Sans",600],["Raleway",600],["Inter",600]]],
   ["Fun",[["Fredoka",600],["Lobster",400],["Chewy",400],["Bagel Fat One",400],["Amatic SC",700],["Bebas Neue",400],["Mountains of Christmas",700]]]];
 /* every font used on the catalog tags is also pickable in the editor (grouped as "From our tags") */
@@ -1507,7 +1531,7 @@ function extraRows(l,i,w){
   var fr=document.createElement("div");fr.className="xrow";fr.innerHTML='<span class="xl">Font</span>';
   var sel=document.createElement("select");sel.className="fsel";var stI=cur.state.layers[i]||{},baseFam=l.runs?(l.runs.filter(function(r){return r.role==="n"})[0]||l.runs[0]).family:l.family;
   var o0=document.createElement("option");o0.value="";o0.textContent="Design font · "+baseFam;sel.appendChild(o0);
-  FONT_CHOICES.forEach(function(g){var og=document.createElement("optgroup");og.label=g[0];g[1].forEach(function(f){var o=document.createElement("option");o.value=f[0];o.textContent=f[0]==="Anton"?"Anton (like Impact)":f[0];o.style.fontFamily="'"+f[0]+"'";og.appendChild(o)});sel.appendChild(og)});
+  FONT_CHOICES.forEach(function(g){var og=document.createElement("optgroup");og.label=g[0];g[1].forEach(function(f){var o=document.createElement("option");o.value=f[0];o.textContent=f[0]==="Anton"?"Anton (like Impact)":f[0]==="Copperplate Gothic"?"Copperplate Gothic (iPhone / Mac)":f[0];o.style.fontFamily="'"+f[0]+"'";og.appendChild(o)});sel.appendChild(og)});
   sel.value=stI.font||"";
   sel.onchange=function(){var s2=lstate(i);if(sel.value){s2.font=sel.value;s2.fw=fontWeight(sel.value)}else{delete s2.font;delete s2.fw}
     markDirty();linkFamily(sel.value||baseFam);ensureFonts(cur.card,(s2.text||l.text||""),cur.state).then(schedule);schedule()};
@@ -2290,12 +2314,33 @@ function sendDraftsToCutter(o,ds,pre){
   var noFin=ds.filter(function(d){return !finalView(d)});if(noFin.length){toast((pre||"")+"Order "+pad4(o.no)+": "+noFin.map(function(d){return dispCode(d.code)}).join(", ")+" has options — open it and tap ★ Use … as final first.");return Promise.resolve(0)}
   ds=ds.map(finalView);
   var used={},sent=0,lab=pre||"";
+  return checkBeforeSend(o,ds).then(function(ok){if(!ok){toast("Not sent. Fix it, then send again.");return 0}
   return ds.reduce(function(p,d,i){return p.then(function(){toast(lab+"Sending "+(i+1)+" of "+ds.length+"…");
     return renderFile(d.code,stateOf(d),"print").then(blobToDataURL).then(function(data){
       var base=pad4(o.no)+"_"+d.code,fn=base,k=2;while(used[fn])fn=base+" ("+(k++)+")";used[fn]=1;
       return wdb.send({action:"print_put",id:o.id+"_"+d.id,orderId:o.id,no:o.no,code:d.code,customer:o.customer||"",name:fn+".png",data:data})}).then(function(){sent++;d.status="printed";return patchDraft(d.id,{status:"printed"})},function(e){console.error(e)})})},Promise.resolve()).then(function(){
-    toast(sent?"Sent "+sent+" file"+(sent===1?"":"s")+" to the Cutter · open ✂ in the order app on the laptop":"Couldn't send. Check the connection, or use Download print files.");return sent});
+    toast(sent?"Sent "+sent+" file"+(sent===1?"":"s")+" to the Cutter · open ✂ in the order app on the laptop":"Couldn't send. Check the connection, or use Download print files.");return sent})});
 }
+/* one last look before anything goes to the Cutter: exactly the files that will print */
+function itemPcs(o,d){var ix=d.order&&d.order.item,it=o&&o.items&&o.items[ix];return it?Number(it.pieces||it.q)||0:0}
+function checkBeforeSend(o,ds){return new Promise(function(done){
+  var bg=document.createElement("div");bg.className="esheet-bg show cbs-bg";
+  var last=Math.max.apply(null,ds.map(function(d){return d.updatedAt||0}));
+  var tags=ds.reduce(function(a,d){return a+itemPcs(o,d)},0);
+  bg.innerHTML='<div class="esheet cbs"><div class="cbs-grip"></div><h3>Check before sending</h3><div class="cbs-sub">'+esc("#"+pad4(o.no)+" · "+(o.customer||""))+" · "+ds.length+" tag"+(ds.length===1?"":"s")+(tags?" · "+tags+" pcs":"")+'</div>'+
+    (last?'<div class="cbs-saved">✓ Saved '+new Date(last).toLocaleTimeString("en-PH",{hour:"numeric",minute:"2-digit"})+'</div>':"")+
+    '<div class="cbs-list">'+ds.map(function(d,i){var opt=d.opts&&d.opts.length>1&&d.final!=null?'<span class="cbs-opt">★ Option '+"ABCDEF"[d.final]+'</span>':"",n=itemPcs(o,d);
+      return '<div class="cbs-row"><div class="cbs-th" data-i="'+i+'"><span>…</span></div><div class="cbs-tx"><b>'+(i+1)+" · "+esc(dispCode(d.code))+'</b>'+opt+'<small>'+(n?n+" pcs":"")+'</small></div></div>'}).join("")+'</div>'+
+    '<button type="button" class="cbs-go">Looks right → Send to Cutter</button><button type="button" class="cbs-no">Go back and fix</button></div>';
+  document.body.appendChild(bg);
+  var end=function(v){bg.remove();done(v)};
+  bg.querySelector(".cbs-go").onclick=function(){end(true)};bg.querySelector(".cbs-no").onclick=function(){end(false)};
+  bg.addEventListener("click",function(e){if(e.target===bg)end(false)});
+  ds.forEach(function(d,i){var st=stateOf(d),card=cardFor(d.code,st);
+    Promise.all([loadArt(d.code,st),ensureFonts(card,allText(card,st),st)]).then(function(r){var c=document.createElement("canvas");TagRender.render(c,card,st,r[0],{mode:"card",scale:1});
+      var box=bg.querySelector('.cbs-th[data-i="'+i+'"]');if(!box)return;box.innerHTML="";c.className="cbs-c";var k=Math.min(104/c.width,104/c.height);c.style.width=Math.round(c.width*k)+"px";c.style.height=Math.round(c.height*k)+"px";box.appendChild(c);box.onclick=function(){box.classList.toggle("big")}},
+      function(){var box=bg.querySelector('.cbs-th[data-i="'+i+'"]');if(box)box.innerHTML="<span>no preview</span>"})});
+})}
 function sendAll(list){var todo=list.filter(function(o){return unsent(o).length}),total=0;if(!todo.length)return;
   todo.reduce(function(p,o,i){return p.then(function(){return sendDraftsToCutter(o,unsent(o),"Order "+(i+1)+"/"+todo.length+" · ").then(function(n){total+=n})})},Promise.resolve()).then(function(){
     toast("Sent "+total+" file"+(total===1?"":"s")+" from "+todo.length+" order"+(todo.length===1?"":"s")+" to the Cutter");renderOrders()});
