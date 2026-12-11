@@ -1087,6 +1087,17 @@ nav button[data-tab="print"]{display:none!important}
 .season .bp{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:10px;font-size:14px;margin:6px 0}.season .bp b{text-align:right}
 .season .nev{margin-top:10px;font-size:13.5px}.season .nev summary{cursor:pointer;font-weight:600}.season .nev p{color:var(--mute);line-height:1.6}
 @media (min-width:900px){.season .sg{grid-template-columns:repeat(4,1fr)}}
+
+.upchoice{display:grid;gap:8px}
+.oldscroll{max-height:60vh;overflow:auto;margin:6px -4px 0;padding:0 4px}
+.oldgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 12px}.oldgrid.L{grid-template-columns:repeat(2,1fr)}
+.oldgrid button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px}
+.oldgrid img{width:100%;border-radius:3px;box-shadow:0 0 0 1px #0001;aspect-ratio:600/1050;object-fit:cover}.oldgrid.L img{aspect-ratio:1050/600}
+.oldgrid span{font-size:12px;font-weight:700}
+#fitSheet{position:relative}.oldpv{position:absolute;inset:0;background:var(--card,#fff);border-radius:inherit;z-index:2;display:flex;align-items:center;justify-content:center;padding:16px}.oldpv[hidden]{display:none}
+.oldpv-in{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-width:420px}
+.oldpv-in img{width:auto;max-width:72%;max-height:58vh;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.oldpv-in.L img{max-width:100%;max-height:40vh}
+.oldpv-in b{font-size:18px;margin-top:8px}.oldpv-in small{color:var(--mute);font-size:13px}.oldpv-in .acts{display:flex;gap:8px;width:100%;margin-top:10px}.oldpv-in .acts button{flex:1}
 </style>
 </head>
 <body>
@@ -1738,9 +1749,13 @@ function artSrc(id){return ART_LOCAL[id]||(SCRIPT_URL+(SCRIPT_URL.includes("?")?
 function renderUp(div){
   const w=div.querySelector(".upwrap"),key=div.querySelector(".product").value,on=upAllowed(key);
   w.hidden=!on;if(!on){w.innerHTML="";return;}
-  const id=div.dataset.art;
-  if(!id){w.innerHTML=`<button type="button" class="upz"><span class="ic">⬆</span><span><b>Upload design</b><small>JPG or PNG · fitted to a 2 × 3.5 in tag</small></span></button>`;
-    w.querySelector(".upz").onclick=()=>pickArt(div);return;}
+  const id=div.dataset.art,codeIn=div.querySelector(".code"),oc=String(codeIn&&codeIn.value||"").toUpperCase().trim();
+  if(!id&&OLD_RE.test(oc)){const P=oc.charAt(2)==="P";
+    w.innerHTML=`<div class="upd${P?" p":""}"><img alt="" src="${TAG_EDITOR}th/${oc}.webp"><div class="tx"><b>${oc}</b><small>2024 design · ${oc.charAt(1)==="S"?"Standard":"Basic"} · ${P?"portrait":"landscape"}</small><div class="bt"><button type="button" class="ghost" data-a="chg">Change</button><button type="button" class="ghost" data-a="rm">Remove</button></div></div></div>`;
+    w.querySelector('[data-a="chg"]').onclick=()=>pickOld(div);
+    w.querySelector('[data-a="rm"]').onclick=()=>{codeIn.value="";codeIn.dispatchEvent(new Event("input",{bubbles:true}));renderUp(div);};return;}
+  if(!id){w.innerHTML=`<div class="upchoice"><button type="button" class="upz"><span class="ic">⬆</span><span><b>Upload design</b><small>JPG or PNG · fitted to a 2 × 3.5 in tag</small></span></button><button type="button" class="upz upold"><span class="ic">🎄</span><span><b>2024 design</b><small>Pick one of last year's tags</small></span></button></div>`;
+    w.querySelector(".upz").onclick=()=>pickArt(div);w.querySelector(".upold").onclick=()=>pickOld(div);return;}
   const P=id.charAt(2)==="P",fit=div.dataset.artFit==="fit"?"fit":"fill";
   w.innerHTML=`<div class="upd${P?" p":""}"><img alt="Uploaded design"><div class="tx"><b></b><small>2 × 3.5 in · ${P?"portrait":"landscape"} · ${fit}</small><div class="bt"><button type="button" class="ghost" data-a="chg">Change</button><button type="button" class="ghost" data-a="rm">Remove</button></div></div></div>`;
   const im=w.querySelector("img");im.src=artSrc(id);im.onerror=()=>{im.replaceWith(Object.assign(document.createElement("div"),{textContent:"⚠",style:"width:64px;text-align:center;font-size:22px"}));};
@@ -1748,7 +1763,27 @@ function renderUp(div){
   w.querySelector('[data-a="chg"]').onclick=()=>pickArt(div);
   w.querySelector('[data-a="rm"]').onclick=()=>{delete div.dataset.art;delete div.dataset.artName;delete div.dataset.artFit;renderUp(div);toast("Design removed from this item");};
 }
+/* 2024 designs (they live in the Tag Editor as OBP7, OSL3, …) */
+const OLD_CODES=["OBL1", "OBL2", "OBL3", "OBL4", "OBL5", "OBL6", "OBL7", "OBL8", "OBL9", "OBL10", "OBL11", "OBL12", "OBP1", "OBP2", "OBP3", "OBP4", "OBP5", "OBP6", "OBP7", "OBP8", "OBP9", "OBP10", "OBP11", "OBP12", "OSL1", "OSL2", "OSL3", "OSL4", "OSL5", "OSL6", "OSL7", "OSL8", "OSL9", "OSL10", "OSL11", "OSL12", "OSP1", "OSP2", "OSP3", "OSP4", "OSP5", "OSP6", "OSP7", "OSP8", "OSP9", "OSP10", "OSP11", "OSP12"],OLD_RE=/^O[BS][LP]\d{1,2}$/;
+function pickOld(div){const sh=$("fitSheet");
+  const sec=(t,o,lab)=>{const cs=OLD_CODES.filter(c=>c.charAt(1)===t&&c.charAt(2)===o);return `<span class="lbl">${lab}</span><div class="oldgrid ${o}">${cs.map(c=>`<button type="button" data-oc="${c}"><img loading="lazy" alt="" src="${TAG_EDITOR}th/${c}.webp"><span>${c}</span></button>`).join("")}</div>`;};
+  sh.innerHTML=`<h3>Pick a 2024 design</h3><p class="n">Last year's tags. The name and greeting are filled in the Tag Editor like any other design.</p>
+    <div class="oldscroll">${sec("B","P","Basic · portrait")}${sec("B","L","Basic · landscape")}${sec("S","P","Standard · portrait")}${sec("S","L","Standard · landscape")}</div>
+    <div class="acts"><button type="button" class="ghost" id="oldCancel">Cancel</button></div>`;
+  const close=()=>$("fitBg").classList.remove("show");
+  /* tap a design → see it big first, then Use it */
+  const useIt=oc=>{const c=div.querySelector(".code");if(c){c.value=oc;c.dispatchEvent(new Event("input",{bubbles:true}));c.dispatchEvent(new Event("change",{bubbles:true}));}
+    delete div.dataset.art;delete div.dataset.artName;delete div.dataset.artFit;renderUp(div);close();if(typeof recalc==="function")recalc();toast(oc+" added");};
+  const pv=document.createElement("div");pv.className="oldpv";pv.hidden=true;sh.appendChild(pv);
+  sh.querySelectorAll("[data-oc]").forEach(b=>b.onclick=()=>{const oc=b.dataset.oc,L=oc.charAt(2)==="L";
+    pv.innerHTML=`<div class="oldpv-in${L?" L":""}"><img alt="${oc}" src="${TAG_EDITOR}th/${oc}.webp" onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'note',textContent:'No preview yet: upload the editor’s th folder.'}))"><b>${oc}</b><small>2024 design · ${oc.charAt(1)==="S"?"Standard":"Basic"} · ${L?"landscape":"portrait"}</small><div class="acts"><button type="button" class="ghost" data-pv="back">‹ Back</button><button type="button" class="primary" data-pv="use">Use ${oc}</button></div></div>`;
+    pv.hidden=false;pv.querySelector('[data-pv="back"]').onclick=()=>{pv.hidden=true;};pv.querySelector('[data-pv="use"]').onclick=()=>useIt(oc);});
+  if(false)sh.querySelectorAll("[data-oc]").forEach(b=>b.onclick=()=>{const c=div.querySelector(".code");if(c){c.value=b.dataset.oc;c.dispatchEvent(new Event("input",{bubbles:true}));c.dispatchEvent(new Event("change",{bubbles:true}));}
+    delete div.dataset.art;delete div.dataset.artName;delete div.dataset.artFit;renderUp(div);close();if(typeof recalc==="function")recalc();toast(b.dataset.oc+" added");});
+  $("oldCancel").onclick=close;$("fitBg").onclick=e=>{if(e.target===$("fitBg"))close();};
+  $("fitBg").classList.add("show");}
 let upTarget=null;
+itemsEl.addEventListener("change",e=>{const c=e.target.closest(".code");if(!c)return;const d=c.closest(".item");if(d&&d.querySelector(".upwrap")&&OLD_RE.test(String(c.value).toUpperCase().trim())){c.value=c.value.toUpperCase().trim();renderUp(d);}});
 function pickArt(div){upTarget=div;const f=$("upFile");f.value="";f.click();}
 $("upFile").addEventListener("change",()=>{const f=$("upFile").files[0];if(!f||!upTarget)return;
   if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)){toast("Pick an image file (JPG or PNG)");return;}
