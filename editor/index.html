@@ -622,6 +622,14 @@ details.oact .obtns{margin-top:8px}
 #adWb .eye{display:inline-grid;place-items:center;color:#fff;background:none;border-radius:50%;cursor:pointer}
 body.adeye #adCv{cursor:crosshair}
 .pdock,.pshade,.ptabs,.qbar .qaa{display:none}
+.pastbar{display:flex;align-items:center;gap:10px;background:#FFF4DC;border:1px solid #E9C77B;color:#5a3d00;border-radius:12px;padding:8px 10px;font-size:13px;margin:0 auto 8px;max-width:560px;box-sizing:border-box}
+.pastbar[hidden]{display:none}.pastbar img{height:38px;border-radius:3px;box-shadow:0 1px 3px #0002;flex:none}.pastbar .tx{flex:1;min-width:0}.pastbar .tx b{display:block;font-size:13.5px}.pastbar .tx span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pastbar button{border:0;border-radius:9px;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer;flex:none}.pastbar .use{background:#8a5a00;color:#fff}.pastbar .x{background:none;color:#8a5a00;padding:6px}
+.pastbar .more{background:#fff;color:#8a5a00;border:1px solid #E9C77B}
+.pastsearch{width:100%;box-sizing:border-box;margin:0 0 10px}
+.pastrow .who span em{font-style:normal;color:var(--muted)}
+@media (min-width:900px){body.in-ed .pastbar{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:4;width:calc(100% - 60px)}body.in-ed .optbar:not([hidden])~.stage .pastbar{top:58px}}
+@media (max-width:899px){body.pclean .pastbar{flex:none;margin:6px 0 0;font-size:12.5px;padding:6px 8px}body.pclean .pastbar img{height:30px}}
 </style>
 
 <header class="top">
@@ -629,7 +637,7 @@ body.adeye #adCv{cursor:crosshair}
   <div class="wrap topin">
     <div class="brand">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--pine)" d="M12 11c-2-4-6-6-9-5 2 1 2 3 1 4 2 0 3 1 3 3 1-1 3-2 5-2Zm0 0c2-4 6-6 9-5-2 1-2 3-1 4-2 0-3 1-3 3-1-1-3-2-5-2Z"/><circle cx="9.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="14.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="12" cy="19" r="2.6" fill="var(--red)"/></svg>
-      base605 <small>Tag editor <span style="font-size:11px;opacity:.55">v18q</span></small>
+      base605 <small>Tag editor <span style="font-size:11px;opacity:.55">v18r</span></small>
     </div>
     <a class="toapp" href="../" aria-label="Back to the order app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Order app</a>
     <nav class="tabs" role="tablist">
@@ -666,7 +674,7 @@ body.adeye #adCv{cursor:crosshair}
   <section id="vEd" class="wrap" hidden>
     <div class="ed fig">
       <div class="edhead redbar">
-        <span class="dbrand">base605 <small>v18q</small></span>
+        <span class="dbrand">base605 <small>v18r</small></span>
         <button class="back" id="btnBack" type="button">← Designs</button>
         <span class="code" id="edCode">SP14</span>
         <span class="pill" id="edTier">Standard ₱250</span>
@@ -683,7 +691,7 @@ body.adeye #adCv{cursor:crosshair}
           <div class="addmenu" id="addMenu" hidden><button type="button" data-add="free">Text box</button><button type="button" data-add="to">“To” line</button><button type="button" data-add="greet">Greeting</button></div></div></div>
         <div class="llist" id="layerList"></div>
       </aside>
-      <div class="stage" id="stage"><div class="qbar" id="qBar" hidden></div><div class="dnav" id="dNav" hidden><button type="button" id="dPrev">‹ Back</button><span id="dPos"></span><button type="button" class="nx" id="dNext">Next ›</button></div><button type="button" class="delchip" id="delChip" hidden aria-label="Delete this text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><div class="frame"><canvas id="cv" width="1050" height="600" aria-label="Tag preview"></canvas><span class="loading" id="fontsLoading" hidden>Loading fonts…</span></div></div>
+      <div class="stage" id="stage"><div class="pastbar" id="pastBar" hidden></div><div class="qbar" id="qBar" hidden></div><div class="dnav" id="dNav" hidden><button type="button" id="dPrev">‹ Back</button><span id="dPos"></span><button type="button" class="nx" id="dNext">Next ›</button></div><button type="button" class="delchip" id="delChip" hidden aria-label="Delete this text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><div class="frame"><canvas id="cv" width="1050" height="600" aria-label="Tag preview"></canvas><span class="loading" id="fontsLoading" hidden>Loading fonts…</span></div></div>
       <p class="hint" id="edHint">Click a text to select it · drag to move · corners resize · top dot rotates</p>
       <div class="panel" id="propsPanel">
         <button class="sheeth" id="sheetHandle" type="button" aria-label="Show or hide controls"><span></span><b id="sheetTitle">Tap a text on the tag</b></button><div class="ptabs" id="pTabs"></div>
@@ -804,7 +812,7 @@ body.adeye #adCv{cursor:crosshair}
     <div class="dhead">
       <h2>Drafts</h2>
       <div class="seg" id="fStatus" role="group" aria-label="Status">
-        <button data-v="todo" aria-pressed="true">Active</button><button data-v="draft" aria-pressed="false">Draft</button><button data-v="sent" aria-pressed="false">Sent</button><button data-v="approved" aria-pressed="false">Approved</button><button data-v="printed" aria-pressed="false">Done</button><button data-v="all" aria-pressed="false">All</button>
+        <button data-v="past" aria-pressed="false">Past ★</button><button data-v="todo" aria-pressed="true">Active</button><button data-v="draft" aria-pressed="false">Draft</button><button data-v="sent" aria-pressed="false">Sent</button><button data-v="approved" aria-pressed="false">Approved</button><button data-v="printed" aria-pressed="false">Done</button><button data-v="all" aria-pressed="false">All</button>
       </div>
       <button class="btn primary" id="btnBatch" type="button" style="flex:0 0 auto">Print files for approved</button>
       <button class="btn" id="btnClearPrinted" type="button" style="flex:0 0 auto" hidden>Delete all printed</button>
@@ -1297,7 +1305,7 @@ var wdb=(function(){
 })();
 var dbP=SCRIPT_URL?wdb.pull().then(function(){return wdb},function(){return null}):Promise.resolve(null);
 var dlP=Promise.resolve(null);
-var db=null, drafts=[], useLocal=false;
+var db=null, drafts=[], useLocal=false, PAST=[];
 function lsGet(){try{return JSON.parse(localStorage.getItem("b605drafts")||"[]")}catch(e){return []}}
 function lsSet(a){try{localStorage.setItem("b605drafts",JSON.stringify(a))}catch(e){}}
 
@@ -1881,7 +1889,7 @@ function renderTagRail(){var r=$("tagRail");if(!r)return;if(!octx||!octx.ids||oc
     b.onclick=function(){goItem(k)};r.appendChild(b)})}
 var railKey="";
 function qbarIcon(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'}
-function placeQBar(){try{dShell()}catch(e){console.error(e)}var rk=(cur&&cur.draftId)+"|"+(octx?octx.ids.join(","):"")+"|"+isPhone();if(rk!==railKey){railKey=rk;try{renderTagRail()}catch(e){console.error(e)}}
+function placeQBar(){try{dShell()}catch(e){console.error(e)}var rk=(cur&&cur.draftId)+"|"+(octx?octx.ids.join(","):"")+"|"+isPhone();if(rk!==railKey){railKey=rk;try{renderTagRail();renderPastBar()}catch(e){console.error(e)}}
   var q=$("qBar");if(!q)return;var inf=cur&&(!isPhone()||document.body.classList.contains("pclean"))&&!document.body.dataset.mtool&&!document.body.classList.contains("kbd")&&selKind==="text"&&sel>=0&&msel.length<2&&editable(sel)?lastInfo[sel]:null;
   if(!inf||inf.hidden){q.hidden=true;q._for=-1;return}
   if(q._for!==sel||q._v!==cur.draftId){q._for=sel;q._v=cur.draftId;buildQBar()}else syncQBar();
@@ -1941,6 +1949,7 @@ $("dThis").addEventListener("click",function(e){var b=e.target.closest("button[d
 /* phone clean editor */
 function pClean(){var on=isPhone()&&view==="ed";var was=document.body.classList.contains("pclean");document.body.classList.toggle("pclean",on);
   var rail=$("tagRail"),lb=$("layersBox"),dock=$("pDock");
+  var pb=$("pastBar"),stg=$("stage");if(on){if(pb.parentNode!==stg.parentNode)stg.parentNode.insertBefore(pb,stg)}else if(pb.parentNode!==stg)stg.insertBefore(pb,stg.firstChild);
   if(on){var hd=document.querySelector("#vEd .edhead");if(rail.parentNode!==hd.parentNode)hd.parentNode.insertBefore(rail,hd.nextSibling);if(lb.parentNode!==dock)dock.insertBefore(lb,dock.firstChild)}
   else{if(rail.parentNode!==lb)lb.insertBefore(rail,lb.firstChild);var fig=document.querySelector("#vEd .ed.fig");if(lb.parentNode!==fig)fig.insertBefore(lb,$("stage"))}
   if(was!==on){renderTools();setTimeout(sizeStage,0)}}
@@ -1961,6 +1970,51 @@ $("pShade").onclick=function(){mtool=null;renderTools();sizeStage()};
 $("pPrev").onclick=function(){$("bOPrev").click()};
 $("pNext").onclick=function(){var k=octx?octx.ids.indexOf(cur&&cur.draftId):-1;if(octx&&k>=octx.ids.length-1)$("bOProof").click();else $("bONext").click()};
 window.addEventListener("resize",function(){if(view==="ed")pClean()});
+if(window.ResizeObserver){(function(){var t=0,ro=new ResizeObserver(function(){clearTimeout(t);t=setTimeout(function(){if(view==="ed"&&cur&&document.body.classList.contains("pclean"))sizeStage()},30)});ro.observe($("pDock"));ro.observe($("pastBar"));ro.observe($("tagRail"))})()}
+
+/* ---------- past designs: done orders' tags are kept so repeat orders don't start from zero ---------- */
+function normName(n){return String(n||"").toLowerCase().replace(/[^a-z0-9ñ ]/g," ").replace(/\s+/g," ").trim()}
+function sameCust(a,b){a=normName(a);b=normName(b);if(!a||!b)return false;if(a===b)return true;var x=a.split(" "),y=b.split(" ");return x.length>1&&y.length>1&&x[0]===y[0]&&x[x.length-1]===y[y.length-1]}
+function keepPast(d){try{if(!d||!CARDS[d.code]||d.past||PAST.some(function(p){return p.from===d.id}))return;var v=finalView(d)||d,o=draftOrder(d)||{};
+  var b=JSON.parse(JSON.stringify(stateOf(v)));b.past=true;b.code=d.code;b.from=d.id;b.customer=o.customer||d.customer||"";b.orderNo=o.no||(d.order&&d.order.no)||"";b.unlocked=d.unlocked||{};
+  b.savedAt=Date.now();b.updatedAt=b.savedAt;b.when=o.releaseDate||"";b.name=(nameGuess(v)||"").replace(/,(?=\S)/g,", ");var id="past_"+d.id;
+  db.collection("drafts").doc(id).set(b).catch(function(e){console.error("keep past",e)});PAST.unshift(Object.assign({id:id},b))}catch(e){console.error(e)}}
+function pastYear(t){var d=new Date(t||0);return d.toLocaleDateString("en-PH",{month:"short",year:"numeric"})}
+var pastSkip={};
+function pastMatches(){if(!cur||!octx||!PAST.length)return[];var who=octx.order&&octx.order.customer;
+  return PAST.filter(function(p){return sameCust(p.customer,who)})}
+function renderPastBar(){var bar=$("pastBar");if(!bar)return;var was=bar.hidden;renderPastBar0();if(was!==bar.hidden&&isPhone())setTimeout(sizeStage,0)}
+function renderPastBar0(){var bar=$("pastBar");var m=pastMatches();
+  if(!m.length||!cur||pastSkip[cur.draftId]){bar.hidden=true;return}
+  var same=m.filter(function(p){return p.code===cur.code})[0];var first=((same||m[0]).customer||octx.order.customer||"").split(" ")[0];
+  bar.hidden=false;bar.innerHTML="";var im=document.createElement("img");im.alt="";im.src="th/"+(same||m[0]).code+".webp";bar.appendChild(im);
+  var tx=document.createElement("div");tx.className="tx";var b=document.createElement("b"),sp=document.createElement("span");
+  if(same){b.textContent=first+" had "+dispCode(same.code)+" before ("+pastYear(same.when||same.savedAt)+")";sp.textContent=same.name?"“"+same.name+"”":"Same design as this tag"}
+  else{b.textContent=first+" ordered before";sp.textContent=m.slice(0,4).map(function(p){return dispCode(p.code)}).join(", ")+" · "+pastYear(m[0].when||m[0].savedAt)}
+  tx.appendChild(b);tx.appendChild(sp);bar.appendChild(tx);
+  if(same){var u=document.createElement("button");u.type="button";u.className="use";u.textContent="Use it";u.onclick=function(){usePast(same)};bar.appendChild(u)}
+  else{var mo=document.createElement("button");mo.type="button";mo.className="more";mo.textContent="See them";mo.onclick=function(){openPastList(octx.order.customer)};bar.appendChild(mo)}
+  var x=document.createElement("button");x.type="button";x.className="x";x.setAttribute("aria-label","Hide");x.textContent="✕";x.onclick=function(){pastSkip[cur.draftId]=1;bar.hidden=true;if(isPhone())sizeStage()};bar.appendChild(x)}
+function usePast(p){if(!cur)return;if(p.code!==cur.code){toast("That one is a different design");return}
+  var keep=cur.state,st=JSON.parse(JSON.stringify(stateOf(p)));try{histPush&&histPush()}catch(_){}
+  cur.state=st;cur.unlocked=Object.assign({},p.unlocked||{});pastSkip[cur.draftId]=1;$("pastBar").hidden=true;if(isPhone())setTimeout(sizeStage,0);
+  buildFields();changed(JSON.stringify(st.layers));if(cur.state.bgArt!==keep.bgArt)loadArt(cur.code,cur.state).then(function(im){if(cur){cur.bg=im;schedule()}});
+  toast("Copied from last time · undo if it's not right")}
+var pastQ="";
+function openPastList(q){pastQ=q||"";if(cur&&cur.dirty&&cur.draftId)flushSave();show("dr");fStatus="past";[].forEach.call($("fStatus").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",String(x.dataset.v==="past"))});renderDrafts()}
+function renderPastList(host){var inp=document.createElement("input");inp.className="t search pastsearch";inp.type="search";inp.placeholder="Find a customer, name or code";inp.value=pastQ;host.appendChild(inp);
+  var box=document.createElement("div");box.className="dlist";host.appendChild(box);
+  function draw(){var q=normName(inp.value);pastQ=inp.value;box.textContent="";
+    var list=PAST.filter(function(p){return CARDS[p.code]&&(!q||normName(p.customer+" "+p.name+" "+p.code).indexOf(q)>=0)});
+    if(!list.length){var e=document.createElement("p");e.className="empty";e.textContent=PAST.length?"No past designs match.":"Past designs show up here once an order is marked done. Every tag from a done order is kept, so repeat customers can start from last time.";box.appendChild(e);return}
+    list.slice(0,200).forEach(function(p){var r=document.createElement("div");r.className="drow pastrow";
+      var th=document.createElement("button");th.type="button";th.className="th";var im=document.createElement("img");im.alt="";im.src="th/"+p.code+".webp";th.appendChild(im);
+      var who=document.createElement("div");who.className="who";var b=document.createElement("b");b.textContent=p.customer||p.name||"No customer";var sp=document.createElement("span");
+      sp.textContent=dispCode(p.code)+(p.name?" · “"+p.name+"”":"")+" · "+(p.orderNo?"#"+pad4(p.orderNo)+" · ":"")+pastYear(p.when||p.savedAt);who.appendChild(b);who.appendChild(sp);
+      var side=document.createElement("div");side.className="dside";var go=document.createElement("button");go.type="button";go.className="btn pine";go.style.flex="0 0 auto";go.textContent="Start a draft from this";
+      var start=function(){var d=JSON.parse(JSON.stringify(p));delete d.id;delete d.past;delete d.from;delete d.savedAt;d.customer=p.customer||"";d.status="draft";openEditor(p.code,d);markDirty();toast("Copied · link it to the order with 🔗 or save as a draft")};
+      go.onclick=th.onclick=who.onclick=start;side.appendChild(go);r.appendChild(th);r.appendChild(who);r.appendChild(side);box.appendChild(r)})}
+  inp.oninput=draw;draw()}
 /* eyedropper: tap a spot on the tag to take its color */
 var eyeCb=null;
 function eyedrop(cb){eyeCb=cb;document.body.classList.add("eyeon");toast("Tap a color on the tag")}
@@ -2146,7 +2200,7 @@ function finished(d){var o=draftOrder(d);return d.status==="printed"||!!(o&&FIN_
 /* drafts of orders that are done (picked up) or cancelled aren't needed anymore: remove them quietly */
 var cleaned={};
 function autoClean(){if(!ordersLoaded||!drafts.length)return;var gone=drafts.filter(function(d){var o=draftOrder(d);return o&&(o.status==="done"||o.status==="cancelled")&&!cleaned[d.id]});
-  if(!gone.length)return;gone.forEach(function(d){cleaned[d.id]=1;try{if(useLocal||!db){lsSet(lsGet().filter(function(x){return x.id!==d.id}))}else db.collection("drafts").doc(d.id).delete()}catch(e){console.error(e)}});
+  if(!gone.length)return;gone.forEach(function(d){cleaned[d.id]=1;try{if(!useLocal&&db&&draftOrder(d).status==="done")keepPast(d);if(useLocal||!db){lsSet(lsGet().filter(function(x){return x.id!==d.id}))}else db.collection("drafts").doc(d.id).delete()}catch(e){console.error(e)}});
   if(useLocal||!db){drafts=lsGet();renderDrafts()}
   toast("Cleared "+gone.length+" draft"+(gone.length===1?"":"s")+" of picked-up orders")}
 function renderDrafts(){
@@ -2157,6 +2211,7 @@ function renderDrafts(){
   $("btnBatch").disabled=!appr;$("btnBatch").textContent=appr?"Print files for approved ("+appr+")":"Print files for approved";
   if(view!=="dr")return;
   var host=$("dList");host.textContent="";
+  $("btnBatch").hidden=$("btnBatch").hidden||fStatus==="past";if(fStatus==="past"){renderPastList(host);return}
   var list=drafts.filter(function(d){return fStatus==="all"||(fStatus==="todo"?!finished(d):fStatus==="printed"?finished(d):(d.status||"draft")===fStatus&&!finished(d))});
   if(!list.length){var p=document.createElement("p");p.className="empty";
     p.textContent=!n?"No drafts yet. Open a design, type the customer's name, and tap Save draft.":fStatus==="todo"?"All caught up. Printed ones are under Done.":"No drafts with this status.";host.appendChild(p);return}
@@ -2191,7 +2246,7 @@ function deleteDraft(id){
 }
 $("btnClearPrinted").onclick=function(){var b=this,pr=drafts.filter(function(d){return finished(d)});if(!pr.length)return;
   if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to delete "+pr.length;setTimeout(function(){delete b.dataset.sure;renderDrafts()},3500);return}
-  delete b.dataset.sure;pr.forEach(function(d){if(useLocal){drafts=drafts.filter(function(x){return x.id!==d.id});lsSet(drafts)}else db.collection("drafts").doc(d.id).delete()});toast(pr.length+" done draft"+(pr.length===1?"":"s")+" deleted");renderDrafts()};
+  delete b.dataset.sure;pr.forEach(function(d){if(useLocal){drafts=drafts.filter(function(x){return x.id!==d.id});lsSet(drafts)}else{keepPast(d);db.collection("drafts").doc(d.id).delete()}});toast(pr.length+" done draft"+(pr.length===1?"":"s")+" deleted");renderDrafts()};
 $("btnBatch").onclick=function(){
   var list=drafts.filter(function(d){return d.status==="approved"&&CARDS[d.code]});if(!list.length)return;
   if(!window.JSZip){toast("Zip tools didn't load. Open each draft and use Print file.");return}
@@ -2872,7 +2927,8 @@ dbP.then(function(d){
   if(!db){useLocal=true;drafts=lsGet();$("storeNote").textContent="Couldn't reach the order app, so drafts are saved in this browser only for now.";renderDrafts();return}
   $("storeNote").textContent="Drafts sync with the order app on every device.";
   db.collection("drafts").orderBy("updatedAt","desc").limit(500).onSnapshot(function(s){
-    drafts=s.docs.map(function(x){var o=Object.assign({},x.data());o.id=x.id;return o});renderDrafts();autoClean()},
+    var all=s.docs.map(function(x){var o=Object.assign({},x.data());o.id=x.id;return o});
+    PAST=all.filter(function(o){return o.past}).sort(function(a,b){return (b.savedAt||0)-(a.savedAt||0)});drafts=all.filter(function(o){return !o.past});renderDrafts();autoClean();try{renderPastBar()}catch(e){console.error(e)}},
     function(){useLocal=true;drafts=lsGet();$("storeNote").textContent="Sync isn't available right now, so drafts are saved in this browser only.";renderDrafts()});
 }).then(function(){return ordersP}).then(importFromHash);
 })();
