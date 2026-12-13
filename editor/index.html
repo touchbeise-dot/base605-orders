@@ -630,6 +630,69 @@ body.adeye #adCv{cursor:crosshair}
 .pastrow .who span em{font-style:normal;color:var(--muted)}
 @media (min-width:900px){body.in-ed .pastbar{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:4;width:calc(100% - 60px)}body.in-ed .optbar:not([hidden])~.stage .pastbar{top:58px}}
 @media (max-width:899px){body.pclean .pastbar{flex:none;margin:6px 0 0;font-size:12.5px;padding:6px 8px}body.pclean .pastbar img{height:30px}}
+
+/* ===== v18s: app pages match the tag editor ===== */
+body{background-color:#F3F0EB;background-image:none}
+.top .stripe{display:none}
+.top{background:#fff;border-bottom:1px solid #E8E2DA}
+.topin{padding-block:0;min-height:62px;gap:18px}
+.brand{margin-right:0}.brand small{font-weight:500}
+.tabs{order:2;margin-right:auto;background:none;border-radius:0;padding:0;gap:20px}
+.tabs button{border-radius:0;padding:20px 2px 18px;background:none!important;box-shadow:none!important;font-weight:600;color:#9a9087;border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:#24201c;font-weight:800;border-bottom-color:#24201c}
+.tabs .count{background:#922B2C}
+.toapp{order:3;background:#fff;color:var(--ink);border:1px solid #E2DBD2;box-shadow:none;border-radius:10px;font-size:14px;padding:8px 12px 8px 8px}
+.dhead h2{font-size:22px}.dsub{color:#9a9087;font-size:13px;margin-right:auto}.dhead h2{margin:0}
+.osearch{max-width:260px;text-transform:none;background:#fff;border-color:#E2DBD2}
+.ogrid{grid-template-columns:1fr!important;gap:14px}
+.ogrp{background:var(--gbg,#fff);border:1px solid var(--gbd,#E8E2DA);border-radius:16px;padding:10px}
+.ogrp[data-k="chg"]{--gbg:#FDE8E8;--gbd:#EFA3A3;--gc:#B3261E}
+.ogrp[data-k="todo"]{--gbg:#FFF4DC;--gbd:#E9C77B;--gc:#8a5a00}
+.ogrp[data-k="wait"]{--gbg:#FBE7E9;--gbd:#E7A9B1;--gc:#922B2C}
+.ogrp[data-k="appr"]{--gbg:#E6F4EA;--gbd:#9FD0AE;--gc:#1E6B3A}
+.ogrp h4{text-transform:none;letter-spacing:0;font-size:14px;font-weight:800;color:var(--gc);margin:2px 4px 8px;cursor:pointer;user-select:none}
+.ogrp h4 .gt{margin-right:auto}.ogrp h4 em{font-style:normal;background:#fff;border-radius:999px;padding:0 7px;font-size:12px;margin-left:6px}
+.ogrp h4 .tg{transition:transform .2s;font-size:13px}.ogrp.shut .tg{transform:rotate(180deg)}
+.ogrp.shut>:not(h4){display:none}.ogrp.shut h4{margin-bottom:2px}
+.ogrp .orow{border:0;margin-bottom:7px;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}.ogrp .orow:last-child{margin-bottom:0}
+.ogrp>.note{margin:2px 6px 4px}
+.ono{background:#24201c;color:#fff;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:800;margin-right:8px;vertical-align:1px}
+.jump{display:none}
+@media (max-width:899px){
+  .topin{flex-wrap:wrap;gap:8px 12px;padding-top:10px}.brand{margin-right:auto}.tedl{display:none}
+  .tabs{order:4;width:100%;justify-content:space-between;margin:0;gap:0}.tabs button{padding:8px 6px 9px}
+  body.in-ed .tabs{display:none}
+  .pside{padding-top:12px}.osearch{max-width:none;flex:1 1 100%}.dsub{display:none}
+}
+@media (min-width:900px){
+  body:not(.in-ed) .pg{max-width:none;padding:0;margin:0;min-height:calc(100vh - 63px)}
+  #vOr{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start}
+  .pside,#vCat .filters,#vDr .dhead{background:#fff;border-right:1px solid #E8E2DA;padding:18px 14px;position:sticky;top:63px;height:calc(100vh - 63px);box-sizing:border-box;overflow:auto;margin:0}
+  .pside .newd{margin:0}.pside .newd .ic{width:32px;height:32px;font-size:18px}
+  .jump{display:block;margin-top:22px}.jump h5{margin:0 0 6px 4px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#9a9087;text-transform:uppercase}
+  .jump button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;padding:9px 10px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink);text-align:left}
+  .jump button:hover{background:#F7F3EE}.jump button span{flex:1}.jump button b{color:#9a9087;font-weight:600}
+  .jump i{width:10px;height:10px;border-radius:3px;background:#ccc}.jump [data-k="chg"] i{background:#EFA3A3}.jump [data-k="todo"] i{background:#E9C77B}.jump [data-k="wait"] i{background:#E7A9B1}.jump [data-k="appr"] i{background:#9FD0AE}
+  .pmain{padding:20px 36px 40px;max-width:1100px;box-sizing:border-box}
+  .pmain .dhead{padding-top:4px}
+  #vCat{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start}
+  #vCat .filters{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:14px}
+  #vCat .filters .seg{flex-wrap:wrap}#vCat .filters .search{max-width:none;flex:none;background:#fff}
+  #catList{padding:6px 36px 40px;min-width:0}
+  #vDr{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start}
+  #vDr .dhead{grid-row:1/span 3;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:12px}
+  #vDr .dhead .seg{flex-direction:column;align-items:stretch}#vDr .dhead .seg button{text-align:left;padding:9px 10px}
+  #vDr .dhead .btn{flex:none!important}
+  #vDr #storeNote{grid-column:2;padding:20px 36px 0;margin:0}#vDr .dlist{grid-column:2;padding:12px 36px 40px}
+  #vAd .adwrap{grid-template-columns:280px minmax(0,1fr) 390px;grid-auto-flow:dense;gap:0;padding:0;align-items:start;min-height:calc(100vh - 63px);
+    background:linear-gradient(90deg,#fff 0 280px,#E8E2DA 280px 281px,transparent 281px calc(100% - 391px),#E8E2DA calc(100% - 391px) calc(100% - 390px),#fff calc(100% - 390px))}
+  #vAd .adpanel{display:contents}
+  #vAd .adpanel>.box{background:none;border:0;border-radius:0;box-shadow:none;padding:16px 18px}
+  #vAd .adpanel>.box:nth-child(1),#vAd .adpanel>.box:nth-child(2){grid-column:1}
+  #vAd .adpanel>.box:nth-child(3),#vAd .adpanel>.box:nth-child(4),#vAd .adacts{grid-column:3}
+  #vAd .adacts{padding:0 18px 24px}
+  #vAd .adprev{grid-column:2;grid-row:1/span 8;position:sticky;top:63px;padding:28px 34px;box-sizing:border-box;max-width:820px;width:100%;justify-self:center}
+}
 </style>
 
 <header class="top">
@@ -637,7 +700,7 @@ body.adeye #adCv{cursor:crosshair}
   <div class="wrap topin">
     <div class="brand">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--pine)" d="M12 11c-2-4-6-6-9-5 2 1 2 3 1 4 2 0 3 1 3 3 1-1 3-2 5-2Zm0 0c2-4 6-6 9-5-2 1-2 3-1 4-2 0-3 1-3 3-1-1-3-2-5-2Z"/><circle cx="9.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="14.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="12" cy="19" r="2.6" fill="var(--red)"/></svg>
-      base605 <small>Tag editor <span style="font-size:11px;opacity:.55">v18r</span></small>
+      base605 <small><span class="tedl">Tag editor </span><span style="font-size:11px;opacity:.55">v18s</span></small>
     </div>
     <a class="toapp" href="../" aria-label="Back to the order app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Order app</a>
     <nav class="tabs" role="tablist">
@@ -652,14 +715,17 @@ body.adeye #adCv{cursor:crosshair}
 <main>
   <div class="esheet-bg" id="eSheetBg"><div class="esheet" id="eSheet" role="dialog"></div></div>
   <input type="file" id="edUpFile" accept="image/*" hidden>
-  <section id="vOr" class="wrap">
-    <div class="dhead"><h2>Orders</h2></div>
+  <section id="vOr" class="wrap pg">
+    <aside class="pside" id="orSide">
     <button type="button" class="newd" id="newDraft"><span class="ic">＋</span><span><b>New draft</b><small>Start a tag, then link it to an order</small></span></button>
+    <div class="jump" id="orJump"></div></aside>
+    <div class="pmain">
+    <div class="dhead"><h2>Orders</h2><span class="dsub" id="orSub"></span><input id="orQ" class="search osearch" type="search" placeholder="Name, #, or code" autocomplete="off" aria-label="Find an order"></div>
     <p class="note" id="orNote">Loading orders…</p>
-    <div class="ogrid" id="orList"></div>
+    <div class="ogrid" id="orList"></div></div>
   </section>
 
-  <section id="vCat" class="wrap" hidden>
+  <section id="vCat" class="wrap pg" hidden>
     <div class="filters">
       <div class="seg" id="fTier" role="group" aria-label="Tier">
         <button data-v="todo" aria-pressed="true">To do</button><button data-v="approved" aria-pressed="false">Approved</button><button data-v="printed" aria-pressed="false">Printed</button><button data-v="all" aria-pressed="false">All</button></div>
@@ -674,7 +740,7 @@ body.adeye #adCv{cursor:crosshair}
   <section id="vEd" class="wrap" hidden>
     <div class="ed fig">
       <div class="edhead redbar">
-        <span class="dbrand">base605 <small>v18r</small></span>
+        <span class="dbrand">base605 <small>v18s</small></span>
         <button class="back" id="btnBack" type="button">← Designs</button>
         <span class="code" id="edCode">SP14</span>
         <span class="pill" id="edTier">Standard ₱250</span>
@@ -751,7 +817,7 @@ body.adeye #adCv{cursor:crosshair}
     </div></div>
   </section>
 
-  <section id="vAd" class="wrap" hidden>
+  <section id="vAd" class="wrap pg" hidden>
     <div class="adwrap">
       <div class="adprev"><canvas id="adCv" width="1080" height="1080" aria-label="Ad preview"></canvas><p class="note" id="adNote">Loading the scene…</p></div>
       <div class="adpanel">
@@ -808,7 +874,7 @@ body.adeye #adCv{cursor:crosshair}
     </div>
   </section>
 
-  <section id="vDr" class="wrap" hidden>
+  <section id="vDr" class="wrap pg" hidden>
     <div class="dhead">
       <h2>Drafts</h2>
       <div class="seg" id="fStatus" role="group" aria-label="Status">
@@ -2015,6 +2081,7 @@ function renderPastList(host){var inp=document.createElement("input");inp.classN
       var start=function(){var d=JSON.parse(JSON.stringify(p));delete d.id;delete d.past;delete d.from;delete d.savedAt;d.customer=p.customer||"";d.status="draft";openEditor(p.code,d);markDirty();toast("Copied · link it to the order with 🔗 or save as a draft")};
       go.onclick=th.onclick=who.onclick=start;side.appendChild(go);r.appendChild(th);r.appendChild(who);r.appendChild(side);box.appendChild(r)})}
   inp.oninput=draw;draw()}
+$("orQ").addEventListener("input",function(){renderOrders()});
 /* eyedropper: tap a spot on the tag to take its color */
 var eyeCb=null;
 function eyedrop(cb){eyeCb=cb;document.body.classList.add("eyeon");toast("Tap a color on the tag")}
@@ -2454,7 +2521,8 @@ window.addEventListener("hashchange",importFromHash);
     });
   }
   var dragOn=false,drag=null;
-  function schedule(){clearTimeout(timer);timer=setTimeout(function(){load().then(function(){var p0=FONTS.indexOf(A.font)<0&&famSpec[A.font]?linkFamily(A.font):0;return Promise.resolve(p0).then(function(){return document.fonts?Promise.all([document.fonts.load("40px '"+A.font+"'"),document.fonts.load("800 40px '"+A.font+"'")]).catch(function(){}):0})}).then(render).catch(function(e){console.error(e);$("adNote").textContent="Couldn't load the ad scene. Check that the editor/ads folder was uploaded."})},60)}
+  function schedule(){clearTimeout(timer);timer=setTimeout(function(){load().then(function(){var p0=FONTS.indexOf(A.font)<0&&famSpec[A.font]?linkFamily(A.font):0;return Promise.resolve(p0).then(function(){if(!document.fonts)return 0;var bw=A.tsty&&A.tsty.w||(FONTS.indexOf(A.font)>=0?400:fontWeight(A.font)),tx=(A.title||"")+"AaZz";
+          return Promise.all([bw,800,400].map(function(w){return document.fonts.load(w+" 40px '"+A.font+"'",tx).catch(function(){})}))})}).then(render).catch(function(e){console.error(e);$("adNote").textContent="Couldn't load the ad scene. Check that the editor/ads folder was uploaded."})},60)}
   function th(c){return "th/"+c+".webp"}
   function paint(){
     [].forEach.call($("adSize").querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",String(b.dataset.v===A.size))});
@@ -2525,7 +2593,7 @@ window.addEventListener("hashchange",importFromHash);
     $("adTReset").onclick=function(){A.tsty=Object.assign({},TDEF,{rich:[]});save();paint();schedule()}}
 
   window.adRepaint=function(){if(inited)paint()};
-  window.adOpen=function(){if(!inited){inited=true;fontLink();wire()}paint();schedule()};
+  window.adOpen=function(){if(!inited){inited=true;fontLink();wire();if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",function(){if(view==="ad")schedule()})}paint();schedule()};
   function wire(){
     $("adSize").onclick=function(e){var b=e.target.closest("button");if(b){set({size:b.dataset.v});paint()}};
     $("adBg").addEventListener("click",function(e){var b=e.target.closest("button[data-c]");if(b){set({bg:b.dataset.c});paint()}});
@@ -2592,16 +2660,24 @@ function renderOrders(){
     {k:"appr",t:"Approved · download print files",c:"var(--pine)",f:function(o){return o.status==="approved"}}];
   var n=act.filter(function(o){return G[0].f(o)||G[1].f(o)}).length;$("orCount").hidden=!n;$("orCount").textContent=n;
   $("orNote").textContent=act.length?"Live from the order app. Tap an order to draft its tags.":"No open orders with tag designs.";
-  host.textContent="";
+  host.textContent="";var q=normName($("orQ")?$("orQ").value:"");
+  if(q)act=act.filter(function(o){return normName((o.customer||"")+" "+o.no+" "+pad4(o.no)+" "+(o.items||[]).map(function(i){return (i.code||"")+" "+(i.sender||"")}).join(" ")).indexOf(q)>=0});
+  var shut={};try{shut=JSON.parse(localStorage.getItem("b605-oshut")||"{}")}catch(_){}
+  var jump=$("orJump");if(jump)jump.innerHTML='<h5>Jump to</h5>';
+  $("orSub").textContent=act.length?act.length+" open · soonest release first":"";
   G.forEach(function(g){var list=act.filter(g.f).sort(by);if(!list.length&&g.k==="chg")return;
-    var sec=document.createElement("div");sec.className="ogrp";sec.style.setProperty("--gc",g.c);
-    sec.innerHTML="<h4>"+g.t+" · "+list.length+(g.k==="appr"&&canSend&&list.some(function(o){return unsent(o).length})?'<button type="button" class="sendall">✂ Send all to Cutter</button>':"")+"</h4>";
-    var sa=sec.querySelector(".sendall");if(sa)sa.onclick=function(){sendAll(list)};
+    var sec=document.createElement("div");sec.className="ogrp";sec.dataset.k=g.k;sec.id="og-"+g.k;sec.style.setProperty("--gc",g.c);if(shut[g.k])sec.classList.add("shut");
+    if(jump){var jb=document.createElement("button");jb.type="button";jb.dataset.k=g.k;jb.innerHTML='<i></i><span></span><b>'+list.length+'</b>';jb.querySelector("span").textContent=g.t.split(" · ")[0];
+      jb.onclick=function(){sec.classList.remove("shut");delete shut[g.k];try{localStorage.setItem("b605-oshut",JSON.stringify(shut))}catch(_){}sec.scrollIntoView({behavior:"smooth",block:"start"})};jump.appendChild(jb)}
+    sec.innerHTML="<h4><span class=\"gt\">"+g.t+" <em>"+list.length+"</em></span>"+(g.k==="appr"&&canSend&&list.some(function(o){return unsent(o).length})?'<button type="button" class="sendall">✂ Send all to Cutter</button>':"")+"</h4>";
+    var sa=sec.querySelector(".sendall");if(sa)sa.onclick=function(e){e.stopPropagation();sendAll(list)};
+    sec.querySelector("h4").insertAdjacentHTML("beforeend",'<span class="tg" aria-hidden="true">⌃</span>');
+    sec.querySelector("h4").onclick=function(e){if(e.target.closest(".sendall"))return;sec.classList.toggle("shut");if(sec.classList.contains("shut"))shut[g.k]=1;else delete shut[g.k];try{localStorage.setItem("b605-oshut",JSON.stringify(shut))}catch(_){}};
     if(!list.length){var p=document.createElement("p");p.className="note";p.textContent="Nothing here.";sec.appendChild(p)}
     list.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="orow";
       var ci=codeItems(o),done=ci.filter(function(it,ix){return drafts.some(function(d){return d.id==="o"+safeId(o.id)+"-"+ix})}).length;
       var paid=Number(o.paid)||0,pay=paid>=o.total?"paid":paid>0?"partly paid":"unpaid";
-      b.innerHTML='<div><b></b> <i>#'+pad4(o.no)+'</i></div><div class="rt">'+(o.releaseDate?"release "+fmtD(o.releaseDate):"no release date")+'</div><div class="chips">'+(o.items||[]).map(function(i,ii){if(needsUpload(i))return '<span class="upc" role="button" tabindex="0" data-ii="'+ii+'">⬆ '+esc(i.code||shortP(i.product)||"Upload")+'</span>';if(!(i.code||i.art))return "";var ok=!!CARDS[icode(i)];return "<span"+(ok?"":' class="nt" title="No template in the editor yet"')+">"+(i.art?"⬆ Own design":esc(String(i.code)))+(ok?"":" ⚠")+"</span>"}).join("")+'</div><div class="sub">'+ci.length+" tag"+(ci.length===1?"":"s")+(done?" · "+done+" drafted":"")+(extrasOf(o).length?" · +"+extrasOf(o).length+" linked":"")+" · "+pay+(g.k==="appr"&&canSend&&orderDrafts(o).length?(unsent(o).length?' <span class="osend" role="button" tabindex="0">✂ Send</span>':' <span class="osent">✓ sent</span>'):"")+'</div>'+(o.changeNote?'<div class="cn"></div>':"");
+      b.innerHTML='<div><span class="ono">#'+pad4(o.no)+'</span><b></b></div><div class="rt">'+(o.releaseDate?"release "+fmtD(o.releaseDate):"no release date")+'</div><div class="chips">'+(o.items||[]).map(function(i,ii){if(needsUpload(i))return '<span class="upc" role="button" tabindex="0" data-ii="'+ii+'">⬆ '+esc(i.code||shortP(i.product)||"Upload")+'</span>';if(!(i.code||i.art))return "";var ok=!!CARDS[icode(i)];return "<span"+(ok?"":' class="nt" title="No template in the editor yet"')+">"+(i.art?"⬆ Own design":esc(String(i.code)))+(ok?"":" ⚠")+"</span>"}).join("")+'</div><div class="sub">'+ci.length+" tag"+(ci.length===1?"":"s")+(done?" · "+done+" drafted":"")+(extrasOf(o).length?" · +"+extrasOf(o).length+" linked":"")+" · "+pay+(g.k==="appr"&&canSend&&orderDrafts(o).length?(unsent(o).length?' <span class="osend" role="button" tabindex="0">✂ Send</span>':' <span class="osent">✓ sent</span>'):"")+'</div>'+(o.changeNote?'<div class="cn"></div>':"");
       b.querySelector("b").textContent=o.customer||"No name";if(o.changeNote)b.querySelector(".cn").textContent="“"+o.changeNote+"”";
       b.onclick=function(e){var up=e.target.closest(".upc");if(up){e.stopPropagation();uploadForItem(o,+up.dataset.ii);return}
         if(e.target.closest(".osend")){e.stopPropagation();sendDraftsToCutter(o,unsent(o)).then(renderOrders);return}
