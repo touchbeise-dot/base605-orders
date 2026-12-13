@@ -553,7 +553,6 @@ details.oact .obtns{margin-top:8px}
 }
 @media (max-width:899px){.dbrand,.dthis,.dnav,.dptitle,.dtabs{display:none!important}
   body:not(.pclean) .dcrumb,body:not(.pclean) .dmore,body:not(.pclean) .szrow,body:not(.pclean) .tagrail,body:not(.pclean) .qbar{display:none!important}
-  .pdock,.pshade,.ptabs{display:none}
   body.pclean{background:#F6F2ED}
   body.pclean .ed.fig .edhead.redbar{position:sticky;top:0;z-index:21;background:#fff!important;color:var(--ink);border-radius:0;margin:0 -16px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 8px;border-bottom:1px solid #F0ECE6;gap:7px;box-shadow:none}
   body.pclean .redbar .back{width:36px;height:36px;padding:0;border-radius:50%;background:#fff;border:1px solid #ECE6DF;color:transparent;font-size:0;flex:none;position:relative}
@@ -578,7 +577,7 @@ details.oact .obtns{margin-top:8px}
   body.pclean .ed.fig .stage{padding:8px 0 4px}
   body.pclean .qbar{display:flex;font-size:12.5px;padding:4px 5px;gap:2px}
   body.pclean .qbar select{display:none}body.pclean .qbar .qaa{display:inline-block}
-  .qbar .qaa{display:none;border:1px solid #e6ddd3;border-radius:9px;padding:5px 8px;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .qbar .qaa{border:1px solid #e6ddd3;border-radius:9px;padding:5px 8px;background:#fff;font:inherit;font-weight:700;cursor:pointer}
   body.pclean .qbar [data-q="al"],body.pclean .qbar [data-q="rt"]{display:none}
   body.pclean .pdock{display:block;position:fixed;left:0;right:0;bottom:var(--pdb,0px);z-index:23;background:#fff;border-top:1px solid #F0ECE6;border-radius:22px 22px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.05);padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px))}
   body.pclean:not(.dshell-o) .pdock{--pdb:var(--abh,64px);padding-bottom:10px}
@@ -622,6 +621,7 @@ details.oact .obtns{margin-top:8px}
 #adTCol .eye{display:grid;place-items:center;background:#fff}#adTCol .eye svg,#adWb .eye svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #adWb .eye{display:inline-grid;place-items:center;color:#fff;background:none;border-radius:50%;cursor:pointer}
 body.adeye #adCv{cursor:crosshair}
+.pdock,.pshade,.ptabs,.qbar .qaa{display:none}
 </style>
 
 <header class="top">
@@ -629,7 +629,7 @@ body.adeye #adCv{cursor:crosshair}
   <div class="wrap topin">
     <div class="brand">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--pine)" d="M12 11c-2-4-6-6-9-5 2 1 2 3 1 4 2 0 3 1 3 3 1-1 3-2 5-2Zm0 0c2-4 6-6 9-5-2 1-2 3-1 4-2 0-3 1-3 3-1-1-3-2-5-2Z"/><circle cx="9.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="14.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="12" cy="19" r="2.6" fill="var(--red)"/></svg>
-      base605 <small>Tag editor <span style="font-size:11px;opacity:.55">v18p</span></small>
+      base605 <small>Tag editor <span style="font-size:11px;opacity:.55">v18q</span></small>
     </div>
     <a class="toapp" href="../" aria-label="Back to the order app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Order app</a>
     <nav class="tabs" role="tablist">
@@ -666,7 +666,7 @@ body.adeye #adCv{cursor:crosshair}
   <section id="vEd" class="wrap" hidden>
     <div class="ed fig">
       <div class="edhead redbar">
-        <span class="dbrand">base605 <small>v18p</small></span>
+        <span class="dbrand">base605 <small>v18q</small></span>
         <button class="back" id="btnBack" type="button">← Designs</button>
         <span class="code" id="edCode">SP14</span>
         <span class="pill" id="edTier">Standard ₱250</span>
@@ -1635,9 +1635,9 @@ function fieldFor(l,i){
   var c=document.createElement("div");c.className="ctrls";
   var minus=btn("−","Smaller text"),pct=document.createElement("span"),plus=btn("+","Bigger text"),reset=btn("↺","Reset to the design");
   pct.className="pct";c.appendChild(minus);c.appendChild(pct);c.appendChild(plus);c.appendChild(reset);h.appendChild(c);w.appendChild(h);
-  function upd(){var s=(cur.state.layers[i]||{}).scale||1;pct.textContent=Math.round(s*100)+"%";minus.disabled=s<=0.4;plus.disabled=s>=4}
+  function upd(){var s=(cur.state.layers[i]||{}).scale||1;pct.textContent=Math.round(s*100)+"%";minus.disabled=s<=0.4;plus.disabled=s>=7}
   minus.onclick=function(){var s=lstate(i);s.scale=Math.max(0.4,Math.round(((s.scale||1)-0.05)*100)/100);upd();changed()};
-  plus.onclick=function(){var s=lstate(i);s.scale=Math.min(4,Math.round(((s.scale||1)+(s.scale>=1.5?0.1:0.05))*100)/100);upd();changed()};
+  plus.onclick=function(){var s=lstate(i);s.scale=Math.min(7,Math.round(((s.scale||1)+(s.scale>=3?0.25:s.scale>=1.5?0.1:0.05))*100)/100);upd();changed()};
   if(l.runs){
     var g=document.createElement("div");g.className="runs";
     l.runs.forEach(function(r,j){var inp=document.createElement("input");inp.className="t";inp.type="text";inp.id="f"+i+"_"+j;inp.autocomplete="off";
@@ -1677,7 +1677,7 @@ function fieldFor(l,i){
       s2.rich.push(r);changed()});
     reset.onclick=function(){delete cur.state.layers[i];ta.value=l.text;rows();upd();changed()};
   }
-  var sz=document.createElement("div");sz.className="szrow";sz.innerHTML='<span class="lab">Size</span><div class="in"><input type="range" min="40" max="400" step="5" aria-label="Size"><b></b><button type="button">Max</button></div>';
+  var sz=document.createElement("div");sz.className="szrow";sz.innerHTML='<span class="lab">Size</span><div class="in"><input type="range" min="40" max="700" step="5" aria-label="Size"><b></b><button type="button">Max</button></div>';
   var rg=sz.querySelector("input"),rb=sz.querySelector("b");
   function updSz(){var v=Math.round(((cur.state.layers[i]||{}).scale||1)*100);rg.value=v;rb.textContent=v+"%"}
   rg.oninput=function(){lstate(i).scale=(+rg.value)/100;rb.textContent=rg.value+"%";upd();changed()};
@@ -1913,7 +1913,7 @@ function syncQBar(){var q=$("qBar");if(!q||sel<0||!cur)return;var s0=cur.state.l
 /* desktop shell: crumb, nav, this-tag box, ••• order popover */
 function maxSize(i){var s=lstate(i),best=1,l=cur.card.layers[i];
   function fits(){draw();var b=lastInfo[i]&&lastInfo[i].box;if(!b)return false;var m=2;return b[0]>=m&&b[1]>=m&&b[2]<=cur.card.w-m&&b[3]<=cur.card.h-m&&!lastInfo[i].fitted}
-  for(var v=4;v>=1;v=Math.round((v-0.1)*100)/100){s.scale=v;if(fits()){best=v;break}}
+  for(var v=7;v>=1;v=Math.round((v-(v>3?0.25:0.1))*100)/100){s.scale=v;if(fits()){best=v;break}}
   s.scale=best;changed()}
 function dShell(){try{pClean();pInputs()}catch(e){console.error(e)}var wide=!isPhone();document.body.classList.toggle("dshell-o",!!octx);
   var cr=$("dCrumb");if(!cr)return;$("dMore").hidden=!octx;$("dNav").hidden=!octx;
@@ -2004,7 +2004,7 @@ cv.addEventListener("pointermove",function(e){if(!drag||!cur)return;var p=cardPt
   if(drag.mode==="bg"){if(!drag.moved&&Math.hypot(p[0]-drag.x,p[1]-drag.y)<4)return;drag.moved=true;var W=cur.card.w,H=cur.card.h,nx=Math.round(drag.bx+p[0]-drag.x),ny=Math.round(drag.by+p[1]-drag.y);
     guides=[];var k0=cur.card.w/(cv.clientWidth||cur.card.w);if(!e.altKey){if(Math.abs(nx)<8*k0){nx=0;guides.push(["v",W/2])}if(Math.abs(ny)<8*k0){ny=0;guides.push(["h",H/2])}}
     nx=Math.max(-W*.6,Math.min(W*.6,nx));ny=Math.max(-H*.6,Math.min(H*.6,ny));cur.state.bgX=nx;cur.state.bgY=ny;if(!nx)delete cur.state.bgX;if(!ny)delete cur.state.bgY;markDirty();schedule();if(designPosRow._upd)designPosRow._upd();return}
-  if(drag.mode==="scale"){var d=Math.hypot(p[0]-drag.pv[0],p[1]-drag.pv[1]),s2=lstate(drag.i);s2.scale=Math.round(Math.max(.4,Math.min(3,drag.s0*d/drag.d0))*100)/100;markDirty();schedule();updPct(drag.i);return}
+  if(drag.mode==="scale"){var d=Math.hypot(p[0]-drag.pv[0],p[1]-drag.pv[1]),s2=lstate(drag.i);s2.scale=Math.round(Math.max(.4,Math.min(7,drag.s0*d/drag.d0))*100)/100;markDirty();schedule();updPct(drag.i);return}
   if(drag.mode==="rot"){var a=Math.atan2(p[1]-drag.pv[1],p[0]-drag.pv[0]),r=drag.r0+(a-drag.a0)*180/Math.PI;r=((r+180)%360+360)%360-180;if(e.shiftKey)r=Math.round(r/15)*15;else if(Math.abs(r)<3)r=0;
     var s3=lstate(drag.i);if(r)s3.rot=Math.round(r);else delete s3.rot;markDirty();schedule();var f=document.querySelector('.field[data-i="'+drag.i+'"]');if(f&&f._updR)f._updR();return}
   if(!drag.moved&&Math.hypot(p[0]-drag.x,p[1]-drag.y)<6)return;drag.moved=true;
