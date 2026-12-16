@@ -751,6 +751,7 @@ body{background-color:#F3F0EB;background-image:none}
   .szpre{display:flex;gap:6px;margin-top:10px}.szpre button{border:1px solid #ECE6DF;background:#fff;border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700}
   .szpre{display:none}body.pclean .szpre{display:flex}
 }
+.pquick .pdel{padding:7px 9px}
 </style>
 
 <header class="top">
@@ -758,7 +759,7 @@ body{background-color:#F3F0EB;background-image:none}
   <div class="wrap topin">
     <div class="brand">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--pine)" d="M12 11c-2-4-6-6-9-5 2 1 2 3 1 4 2 0 3 1 3 3 1-1 3-2 5-2Zm0 0c2-4 6-6 9-5-2 1-2 3-1 4-2 0-3 1-3 3-1-1-3-2-5-2Z"/><circle cx="9.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="14.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="12" cy="19" r="2.6" fill="var(--red)"/></svg>
-      base605 <small><span class="tedl">Tag editor </span><span style="font-size:11px;opacity:.55">v19</span></small>
+      base605 <small><span class="tedl">Tag editor </span><span style="font-size:11px;opacity:.55">v19.1</span></small>
     </div>
     <a class="toapp" href="../" aria-label="Back to the order app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Order app</a>
     <nav class="tabs" role="tablist">
@@ -798,7 +799,7 @@ body{background-color:#F3F0EB;background-image:none}
   <section id="vEd" class="wrap" hidden>
     <div class="ed fig">
       <div class="edhead redbar">
-        <span class="dbrand">base605 <small>v19</small></span>
+        <span class="dbrand">base605 <small>v19.1</small></span>
         <button class="back" id="btnBack" type="button">← Designs</button>
         <span class="code" id="edCode">SP14</span>
         <span class="pill" id="edTier">Standard ₱250</span>
@@ -851,7 +852,7 @@ body{background-color:#F3F0EB;background-image:none}
         <div class="box dthis" id="dThis"><h4>This tag <span id="dThisSub"></span></h4><div class="g">
           <button type="button" data-dt-a="bg">🖼 Replace bg</button><button type="button" data-dt-a="logo">＋ Add logo</button>
           <button type="button" data-dt-a="swap">🔁 Change design</button><button type="button" data-dt-a="print">⬇ Print file</button>
-          <button type="button" data-dt-a="proof">📄 Proof sheet</button><button type="button" data-dt-a="text">＋ Text box</button></div></div>
+          <button type="button" data-dt-a="proof">📄 Proof sheet</button><button type="button" data-dt-a="text">＋ Text box</button><button type="button" data-dt-a="del" id="dDelText">🗑 Delete text</button></div></div>
         <div class="box" id="designBox" hidden><h3>Design</h3><div id="designProps"></div></div>
         <div class="box" id="logoBox" hidden><h3>Logo</h3><div id="logoProps"></div></div>
         <div class="box" id="paperBox" hidden><h3>Paper</h3><div id="paperProps"></div></div>
@@ -2094,6 +2095,7 @@ $("dThis").addEventListener("click",function(e){var b=e.target.closest("button[d
   else if(a==="logo")document.querySelector('#moreBtns [data-img="logo"]').click();
   else if(a==="text")document.querySelector('#moreBtns [data-add="free"]').click();
   else if(a==="print")$("btnPrint").click();
+  else if(a==="del"){if(selKind==="text"&&sel>=0){try{histPush()}catch(_){}deleteLayer(sel)}else toast("Click a text on the tag first, then Delete")}
   else if(a==="proof")$("bOProof").click();
   else if(a==="swap"){var x=$("oBox").querySelector('[data-o="swap"]');x&&x.click()}});
 
@@ -2124,7 +2126,7 @@ function pRender(){var L=$("pList"),E=$("pEdit");if(!L)return;if(!document.body.
       r.querySelector("small").textContent=layerName(l)+(ed?"":" · 🔒");var sp=r.querySelector(".tx span");sp.textContent=t||"Tap to write";if(!t)sp.className="ph";
       r.querySelector(".dt").style.background=layerFillOf(i);var fn=layerFontOf(i);r.querySelector(".fn").textContent=fn;R.appendChild(r)});
     var pm=pastMatches&&pastMatches();L.querySelector('[data-pa="past"]').hidden=!(pm&&pm.length);if(pm&&pm.length)L.querySelector('[data-pa="look"]').hidden=true}
-  else{var i=sel,l=cur.card.layers[i],st=cur.state.layers[i]||{};E.innerHTML='<div class="lab"><span></span><button type="button" data-pa="done">Done</button></div><div class="pboxes"></div><div class="pquick"><button type="button" data-pq="-1" aria-label="Smaller">A−</button><b></b><button type="button" data-pq="1" aria-label="Bigger">A+</button><span class="sp"></span><button type="button" class="cdot" data-pa="color" aria-label="Color"></button><button type="button" data-pa="style">Style ›</button></div>';
+  else{var i=sel,l=cur.card.layers[i],st=cur.state.layers[i]||{};E.innerHTML='<div class="lab"><span></span><button type="button" data-pa="done">Done</button></div><div class="pboxes"></div><div class="pquick"><button type="button" data-pq="-1" aria-label="Smaller">A−</button><b></b><button type="button" data-pq="1" aria-label="Bigger">A+</button><span class="sp"></span><button type="button" data-pa="del" aria-label="Delete this text" class="pdel">🗑</button><button type="button" class="cdot" data-pa="color" aria-label="Color"></button><button type="button" data-pa="style">Style ›</button></div>';
     E.querySelector(".lab span").textContent=layerName(l);var B=E.querySelector(".pboxes");
     var vals=l.runs?l.runs.map(function(r,j){return st.runs&&typeof st.runs[j]==="string"?st.runs[j]:r.t}):[typeof st.text==="string"?st.text:l.text];
     if(vals.length===2)B.classList.add("two");
@@ -2144,6 +2146,7 @@ $("pDock").addEventListener("click",function(e){var mm=e.target.closest(".mm");i
   var a=e.target.closest("[data-pa]");if(!a)return;var k=a.dataset.pa;
   if(k==="done"){document.activeElement&&document.activeElement.blur();pBackToList()}
   else if(k==="style"){document.activeElement&&document.activeElement.blur();openSheet("pfont")}
+  else if(k==="del"){var di=sel;document.activeElement&&document.activeElement.blur();try{histPush()}catch(_){}deleteLayer(di);pMode="list";pKey="";pRender();setTimeout(sizeStage,50)}
   else if(k==="color"){document.activeElement&&document.activeElement.blur();openSheet("pcolor")}
   else if(k==="add"){addExtra("free");pOpenEdit(sel)}
   else if(k==="design"){var d=document.querySelector('#layerList .lyr[data-k="design"]');if(d)d.click()}

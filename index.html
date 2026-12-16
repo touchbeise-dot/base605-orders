@@ -950,7 +950,6 @@ button.ok-flash{background:#2e9e5b !important;color:#fff !important;border-color
 .pkg{width:2in;background:#fff;color:#111;border:1px solid #999;padding:.09in .11in .09in;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;line-height:1.2;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid}
 .pkg .lh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2.5px solid #111;padding-bottom:4px;font-weight:600;font-size:9.5pt;letter-spacing:.05em}
 .pkg .lh span:last-child{letter-spacing:0;font-size:10.5pt}
-.pkg .lr{display:inline-block;margin:7px 0 0;background:#111;color:#fff;font-weight:800;font-size:9.5pt;letter-spacing:.08em;padding:2px 7px;border-radius:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pkg .ln{font-family:"Oswald","Archivo Black",-apple-system,system-ui,sans-serif;font-size:26pt;font-weight:700;line-height:1.05;margin:9px 0 7px;overflow-wrap:normal;word-break:normal;hyphens:none;overflow:hidden;text-transform:uppercase;letter-spacing:0}
 .pkg .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;padding-top:7px;border-top:1px solid #999}
 .pkg .chips span{display:inline-flex;align-items:center;gap:4px;font-size:9pt;font-weight:700;padding:2px 3px 2px 7px;border:1.5px solid #111;border-radius:999px;white-space:nowrap}
@@ -2298,7 +2297,7 @@ function labelHtml(o){
   const grp={};o.items.forEach(i=>{const k=i.code||i.product.replace(" Tag","").replace(" (own design)","");const g=grp[k]=grp[k]||{n:0,pcs:0,sizes:new Set()};g.n++;g.pcs+=Number(i.pieces)||0;g.sizes.add(Number(i.pieces)||0);});
   const chips=Object.entries(grp).map(([k,g])=>`<span>${esc(k)}<b>${g.n} pack${g.n===1?"":"s"}</b><i>${g.sizes.size===1?"×"+[...g.sizes][0]:g.pcs+" pcs"}</i></span>`).join("");
   const npk=o.items.length,ntg=o.items.reduce((a,i)=>a+(Number(i.pieces)||0),0);
-  return `<div class="pkg"><div class="lh"><span>BASE 605</span><span>${ono(o.no)}</span></div>${rushN(o)?`<div class="lr">${rushSame(o)?"SAME DAY RUSH":"NEXT DAY RUSH"}</div>`:""}<div class="ln">${esc(o.customer)}</div>${o.contact?`<div class="ld">${esc(o.contact)}</div>`:""}${deliv}</div>`;
+  return `<div class="pkg"><div class="lh"><span>BASE 605</span><span>${ono(o.no)}${rushN(o)?" · RUSH":""}</span></div><div class="ln">${esc(o.customer)}</div>${o.contact?`<div class="ld">${esc(o.contact)}</div>`:""}${deliv}</div>`;
 }
 function showLabels(list){labelOrders=list;labelPrev=tab;$("labels").innerHTML=list.map(labelHtml).join("");$("labelPng").style.display=list.length===1?"":"none";$("labelZip").style.display=list.length>1?"":"none";$("labelZip").textContent=`Save all ${list.length} as pictures`;labelFiles=null;go("label");fitLabels();}
 // save every label on screen as its own PNG, together in one zip
