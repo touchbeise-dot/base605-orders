@@ -950,6 +950,7 @@ button.ok-flash{background:#2e9e5b !important;color:#fff !important;border-color
 .pkg{width:2in;background:#fff;color:#111;border:1px solid #999;padding:.09in .11in .09in;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;line-height:1.2;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid}
 .pkg .lh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2.5px solid #111;padding-bottom:4px;font-weight:600;font-size:9.5pt;letter-spacing:.05em}
 .pkg .lh span:last-child{letter-spacing:0;font-size:10.5pt}
+.pkg .lr{display:inline-block;margin:7px 0 0;background:#111;color:#fff;font-weight:800;font-size:9.5pt;letter-spacing:.08em;padding:2px 7px;border-radius:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pkg .ln{font-family:"Oswald","Archivo Black",-apple-system,system-ui,sans-serif;font-size:26pt;font-weight:700;line-height:1.05;margin:9px 0 7px;overflow-wrap:normal;word-break:normal;hyphens:none;overflow:hidden;text-transform:uppercase;letter-spacing:0}
 .pkg .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;padding-top:7px;border-top:1px solid #999}
 .pkg .chips span{display:inline-flex;align-items:center;gap:4px;font-size:9pt;font-weight:700;padding:2px 3px 2px 7px;border:1.5px solid #111;border-radius:999px;white-space:nowrap}
@@ -1098,6 +1099,10 @@ nav button[data-tab="print"]{display:none!important}
 .oldpv-in{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-width:420px}
 .oldpv-in img{width:auto;max-width:72%;max-height:58vh;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.oldpv-in.L img{max-width:100%;max-height:40vh}
 .oldpv-in b{font-size:18px;margin-top:8px}.oldpv-in small{color:var(--mute);font-size:13px}.oldpv-in .acts{display:flex;gap:8px;width:100%;margin-top:10px}.oldpv-in .acts button{flex:1}
+.rushseg button{white-space:nowrap;line-height:1.15;padding-top:6px;padding-bottom:6px}.rushseg small{display:block;font-weight:600;opacity:.7;font-size:11px}
+.rushtag.same{background:#B3261E;color:#fff}
+@media print{.rushtag.same{background:none;color:#000}}
+.qqsel{border:1px solid var(--line,#e5ddd4);border-radius:9px;padding:5px 6px;font:inherit;font-size:13px;background:#fff}
 </style>
 </head>
 <body>
@@ -1147,7 +1152,7 @@ nav button[data-tab="print"]{display:none!important}
       <label class="frow" id="riderRow" hidden><span class="k wide">We book the rider</span><span class="note">internal</span><input type="checkbox" id="bookRider" class="sw"></label>
       <label class="frow" id="shipRow" hidden><span class="k">Ship fee</span><span class="note">₱</span><input id="shipAmt" type="number" min="0" value="60" inputmode="numeric"><input type="checkbox" id="ship" hidden></label>
       <label class="frow top" id="addrWrap" hidden><span class="k">Address</span><textarea id="address" rows="2" placeholder="House/unit, street, barangay, city"></textarea></label>
-      <label class="frow"><span class="k">Rush</span><span class="note" id="rushInfo">+<b id="rushLbl">₱100</b> · next day</span><span class="rq" id="rushQtyWrap" hidden>× <input id="rushQty" type="number" min="1" value="1" inputmode="numeric"></span><input type="checkbox" id="rush" class="sw"></label>
+      <div class="frow"><span class="k">Rush</span><div class="seg rushseg" id="rushSeg"><button type="button" data-r="" aria-pressed="true">None</button><button type="button" data-r="next" aria-pressed="false">Next day <small id="rushLbl">+₱100</small></button><button type="button" data-r="same" aria-pressed="false">Same day <small id="rushLblS">+₱150</small></button></div><span class="rq" id="rushQtyWrap" hidden>× <input id="rushQty" type="number" min="1" value="1" inputmode="numeric"></span><input type="checkbox" id="rush" hidden><input type="hidden" id="rushType" value=""></div>
       <div class="frow"><span class="k">Paid via</span><div class="seg" id="paySeg"></div><select id="payment" hidden><option value="">— not yet —</option><option value="gcash">GCash</option><option value="bpi">BPI</option></select></div>
     </div>
     <div class="fsec">Release <button type="button" class="linkbtn" id="leadBtn">Lead times ›</button></div>
@@ -1211,7 +1216,7 @@ nav button[data-tab="print"]{display:none!important}
         <div><label>Add-on per extra 10 pcs (₱)</label><input id="catStep" type="number" min="0" inputmode="numeric"></div>
       </div>
       <div class="row">
-        <div><label>Rush fee (₱)</label><input id="catRush" type="number" min="0" inputmode="numeric"></div>
+        <div><label>Rush · next day (₱)</label><input id="catRush" type="number" min="0" inputmode="numeric"></div><div><label>Rush · same day (₱)</label><input id="catRushSame" type="number" min="0" inputmode="numeric"></div>
         <div><label>Default J&amp;T fee (₱)</label><input id="catShip" type="number" min="0" inputmode="numeric"></div>
       </div>
       <label>Default release date: working days after order <span class="note">(0 = leave blank)</span></label><input id="catLead" type="number" min="0" max="30" inputmode="numeric">
@@ -1336,7 +1341,7 @@ const DEFAULT_CATALOG={
     {id:"custom",  name:"Custom Tags (own design)", price:350, sets:[], greeting:true, per10:false},
     {id:"print",   name:"Print Only",   price:50,  sets:[], greeting:false, per10:true},
   ],
-  basePieces:30, stepPrice:50, rush:100, ship:60, leadDays:0, customers:{},
+  basePieces:30, stepPrice:50, rush:100, rushSame:150, ship:60, leadDays:0, customers:{},
   leadTiers:[{max:60,days:2},{max:90,days:3},{max:120,days:4},{max:0,days:5}],
   pickups:[
     {id:"cubao1",name:"Cubao 1",address:"28 MT Dioquino, Project 4, Quezon City",person:"Chloe",phone:"0999 490 4186",maps:"",map:""},
@@ -1358,7 +1363,7 @@ const MSG_LABELS={invoice:"Invoice / order summary",balance:"Balance reminder",d
 const MSG_HELP="Placeholders: {tracking} {address} {pickup_name} {pickup_address} {pickup_person} {pickup_phone} {pickup_maps_line} {customer} {order} {items} {total} {paid} {balance} {downpayment} {release} {release_line} {release_so} {payment} {pay_options} {balance_note}";
 let CAT=JSON.parse(JSON.stringify(DEFAULT_CATALOG));
 const range=(p,n)=>Array.from({length:n},(_,i)=>p+(i+1));
-let PRODUCTS={}, PAYMENTS={}, RUSH=100, BASE_PIECES=30, STEP_PRICE=50;
+let PRODUCTS={}, PAYMENTS={}, RUSH=100, RUSH_SAME=150, BASE_PIECES=30, STEP_PRICE=50;
 let _catSig="";
 /* one-time update (Nov 2026): new prices, new lead times, 36 designs per set.
    Only changes values that are still at the old defaults, so manual edits are kept. */
@@ -1383,10 +1388,10 @@ function applyCatalog(c){
   if(!Array.isArray(CAT.products)||!CAT.products.length)CAT.products=DEFAULT_CATALOG.products;
   PRODUCTS={};CAT.products.forEach(p=>{const codes=(p.sets||[]).flatMap(s=>range(String(s.p||"").toUpperCase(),Number(s.n)||0));PRODUCTS[p.id]={name:p.name,price:Number(p.price)||0,codes:codes.length?codes:null,pieces:true,greeting:!!p.greeting,greetingAddon:Number(p.greetingAddon)||0,per10:!!p.per10,stock:(p.stock||"tag").trim().toLowerCase()||"tag"};});
   PAYMENTS={gcash:{label:"GCash",details:CAT.payments.gcash||""},bpi:{label:"BPI",details:CAT.payments.bpi||""}};
-  RUSH=Number(CAT.rush)||0;BASE_PIECES=Number(CAT.basePieces)||30;STEP_PRICE=Number(CAT.stepPrice)||0;
+  RUSH=Number(CAT.rush)||0;RUSH_SAME=CAT.rushSame!=null?Number(CAT.rushSame)||0:150;BASE_PIECES=Number(CAT.basePieces)||30;STEP_PRICE=Number(CAT.stepPrice)||0;
   const sig=JSON.stringify([CAT.products,CAT.basePieces,CAT.stepPrice,CAT.rush]);
   if(sig!==_catSig){_catSig=sig;try{refreshFormCatalog();}catch(e){}}
-  try{const rl=document.getElementById("rushLbl");if(rl)rl.textContent=peso(RUSH);}catch(e){}
+  try{const rl=document.getElementById("rushLbl");if(rl)rl.textContent="+"+peso(RUSH);const rs=document.getElementById("rushLblS");if(rs)rs.textContent="+"+peso(RUSH_SAME);}catch(e){}
 }
 applyCatalog(CAT);
 const STEP=10;
@@ -1409,8 +1414,12 @@ const dayPill=k=>k===null?"":`<small class="${k<0?"":k===0?"today":k<=2?"soon":"
 const pill=st=>"st-"+String(st||"").replace(/\s+/g,"-");
 const itemNotes=i=>[i.sender?`Name: ${esc(i.sender)}`:"",i.greeting?`“${esc(i.greeting)}”${i.greetAdd?` (+${peso(i.greetAdd)})`:""}`:"",i.extra?`${esc(i.extra)}${i.extraPrice?` (+${peso(i.extraPrice)})`:""}`:""].filter(Boolean);
 const rushN=o=>o.rush===true?1:Number(o.rush)||0;
-const rushFee=o=>o.rushFee!=null?Number(o.rushFee):rushN(o)*RUSH;
-const rushLabel=o=>rushN(o)>1?`Rush fee ×${rushN(o)}`:"Rush fee";
+const rushSame=o=>o&&o.rushType==="same";
+const rushPrice=o=>rushSame(o)?RUSH_SAME:RUSH;
+const rushFee=o=>o.rushFee!=null?Number(o.rushFee):rushN(o)*rushPrice(o);
+const rushLabel=o=>(rushSame(o)?"Rush · same day":"Rush · next day")+(rushN(o)>1?` ×${rushN(o)}`:"");
+const rushTag=o=>rushN(o)?`<span class="rushtag${rushSame(o)?" same":""}">${rushSame(o)?"SAME DAY":"NEXT DAY"}</span>`:"";
+const formRushType=()=>$("rush").checked?($("rushType").value==="same"?"same":"next"):"";
 const custKey=c=>String(c||"").trim().toLowerCase().replace(/^@/,"");
 const $=id=>document.getElementById(id);
 
@@ -1493,7 +1502,7 @@ function go(t,fromBack){
   const sec=$("tab-"+t);if(sec&&prevTab!==t){sec.classList.remove("enter-fwd","enter-back");void sec.offsetWidth;sec.classList.add(fromBack?"enter-back":"enter-fwd");}
   if(t==="today")renderToday();
   if(t==="cat")renderCatalog();
-  if(t==="new"){$("rushLbl").textContent=peso(RUSH);_relLastSug=null;try{recalc();}catch(e){}}
+  if(t==="new"){$("rushLbl").textContent="+"+peso(RUSH);$("rushLblS").textContent="+"+peso(RUSH_SAME);_relLastSug=null;try{recalc();}catch(e){}}
 }
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(!b)return;if(b.dataset.tab==="new"){if(editing)resetForm();if(!$("release").value&&CAT.leadDays>0)$("release").value=addWorkingDays(CAT.leadDays);}go(b.dataset.tab);});
 $("fab").onclick=()=>{if(editing)resetForm();if(!$("release").value&&CAT.leadDays>0)$("release").value=addWorkingDays(CAT.leadDays);go("new");};
@@ -1656,7 +1665,7 @@ function recalc(){
   const tagsN=items.reduce((a,i)=>a+(Number(i.pieces)||0),0);$("itemsSum").textContent=`${items.length} item${items.length===1?"":"s"} · ${tagsN} tags`;
   syncFormUI();
   const rq=$("rush").checked?Math.max(1,Number($("rushQty").value)||1):0;
-  const total=items.reduce((s,i)=>s+i.line,0)+rq*RUSH+($("ship").checked?shipAmt():0);
+  const total=items.reduce((s,i)=>s+i.line,0)+rq*(formRushType()==="same"?RUSH_SAME:RUSH)+($("ship").checked?shipAmt():0);syncRushSeg();
   $("grand").textContent=peso(total);
   renderGauge(items);
   return {items,total};
@@ -1669,7 +1678,8 @@ function renderGauge(items){
   $("relCount").textContent=`${tags} tags · ${sheets} sheet${sheets===1?"":"s"}`;
   const ti=tierFor(tags),tiers=CAT.leadTiers;
   $("tierbar").innerHTML=tiers.map((t,i)=>{const lo=i===0?Math.min(BASE_PIECES,t.max||BASE_PIECES):((tiers[i-1].max||0)+10);const label=!t.max?`${lo}+`:i===0?`${lo}–${t.max}`:`${lo}–${t.max}`;return `<div class="${i===ti?"on":""}"><b>${label}</b><span>${t.days} days</span></div>`;}).join("");
-  const sug=addWorkingDays(tiers[ti].days);
+  const rt=formRushType(),_t0=new Date();_t0.setHours(12,0,0,0);const _t1=new Date(_t0);_t1.setDate(_t0.getDate()+1);
+  const sug=rt==="same"?isoOf(_t0):rt==="next"?isoOf(_t1):addWorkingDays(tiers[ti].days);
   const load={};orders.filter(o=>!CLOSED(o.status)&&o.releaseDate&&(!editing||o.id!==editing.id)).forEach(o=>{load[o.releaseDate]=(load[o.releaseDate]||0)+o.items.reduce((a,i)=>a+(Number(i.pieces)||0),0);});
   const picked=$("release").value,rush=$("rush").checked;
   const start=new Date();start.setHours(12,0,0,0);const todayIso=isoOf(start);
@@ -1683,7 +1693,7 @@ function renderGauge(items){
     html+=`<button type="button" class="${cls}" data-iso="${iso}"><div class="top">${iso===sug?"SUGGESTED":""}</div><div class="box"><div class="dw">${DW[d.getDay()]}</div><div class="dn">${d.getDate()}</div><div class="ld ${l>=200?"hot":""}">${l?l+" tags":""}</div></div></button>`;}
   $("relStrip").innerHTML=html;
   const pickedTxt=picked?`<b>${fmtDate(picked)}</b> selected`:`Suggested <b>${fmtDate(sug)}</b> · tap a day to select`;
-  $("relSug").innerHTML=pickedTxt+(rush?`<span class="rushnote">Rush is on · earlier days are open</span>`:"");
+  $("relSug").innerHTML=pickedTxt+(rush?`<span class="rushnote">${formRushType()==="same"?"Same-day rush · releases today":"Next-day rush · releases tomorrow"}</span>`:"");
   if(picked&&pickIdx<0&&dayKey(picked)<0)$("relSug").innerHTML=`<b>${fmtDate(picked)}</b> selected (past date)`;
   const focus=pickIdx>=0?pickIdx:sugIdx;const key=`${sug}|${picked}`;
   if(key!==_relLastSug){_relLastSug=key;requestAnimationFrame(()=>{$("relStrip").scrollLeft=Math.max(0,(focus-1)*70);});}
@@ -1699,7 +1709,12 @@ $("noteBtn").onclick=()=>{notesOpen=true;syncFormUI();$("notes").focus();};
 $("leadBtn").onclick=()=>{const w=$("leadWrap");w.hidden=!w.hidden;$("leadBtn").textContent=w.hidden?"Lead times ›":"Hide lead times";};
 const syncAddr=()=>{$("addrWrap").hidden=!($("ship").checked||$("bookRider").checked);};
 $("rush").addEventListener("change",recalc);$("ship").addEventListener("change",()=>{syncAddr();recalc();});$("bookRider").addEventListener("change",syncAddr);
-$("rushQty").addEventListener("input",()=>{$("rush").checked=true;recalc();});
+$("rushQty").addEventListener("input",()=>{if(!$("rush").checked){$("rush").checked=true;if(!$("rushType").value)$("rushType").value="next";}recalc();});
+function syncRushSeg(){const v=$("rush").checked?($("rushType").value==="same"?"same":"next"):"";[...$("rushSeg").querySelectorAll("button")].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.r===v)));}
+function setRush(v){const was=formRushType();$("rush").checked=!!v;$("rushType").value=v||"";if(!v)$("rushQty").value=1;
+  if(v&&v!==was){const d=new Date();d.setHours(12,0,0,0);if(v==="next")d.setDate(d.getDate()+1);$("release").value=isoOf(d);}
+  recalc();}
+$("rushSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(b)setRush(b.dataset.r);});
 $("shipAmt").addEventListener("input",()=>{$("ship").checked=true;syncAddr();recalc();});
 $("customer").addEventListener("input",()=>{
   const k=custKey($("customer").value),h=$("custHint");if(!k){h.textContent="";return;}
@@ -1717,7 +1732,7 @@ function resetForm(){
   editing=null;$("save").textContent="Save order";$("saveLbl").textContent="Total";$("cancelEdit").hidden=true;
   ["customer","contact","release","payment","notes","address"].forEach(i=>$(i).value="");$("bookRider").checked=false;$("addrWrap").hidden=true;
   if(CAT.leadDays>0)$("release").value=addWorkingDays(CAT.leadDays);$("custHint").textContent="";$("relOtherWrap").hidden=true;
-  $("rush").checked=false;$("rushQty").value=1;$("ship").checked=false;$("shipAmt").value=CAT.ship||60;$("rushLbl").textContent=peso(RUSH);
+  $("rush").checked=false;$("rushType").value="";$("rushQty").value=1;$("ship").checked=false;$("shipAmt").value=CAT.ship||60;$("rushLbl").textContent=peso(RUSH);
   document.body.classList.remove("itemopen");notesOpen=false;setDelivery("",true);$("leadWrap").hidden=true;$("leadBtn").textContent="Lead times ›";
   itemsEl.innerHTML="";seq=0;addItem();recalc();
   $("pasteCard").hidden=false;$("pasteCard").classList.remove("editing");$("pasteBox").value="";$("pasteRes").hidden=true;$("pasteCard").classList.remove("filled");pfUndo=null;pfLen=0;
@@ -1725,7 +1740,7 @@ function resetForm(){
 function startEdit(o){
   $("pasteCard").hidden=true;
   editing=o;$("customer").value=o.customer;$("contact").value=o.contact||"";$("release").value=o.releaseDate||"";$("payment").value=o.payment||"";$("notes").value=o.notes||"";
-  $("rush").checked=rushN(o)>0;$("rushQty").value=rushN(o)||1;$("ship").checked=!!o.shipping;$("bookRider").checked=!!o.bookRider;$("address").value=o.address||"";$("addrWrap").hidden=!(o.shipping||o.bookRider);$("shipAmt").value=o.shipping||CAT.ship||60;
+  $("rush").checked=rushN(o)>0;$("rushType").value=rushN(o)?(rushSame(o)?"same":"next"):"";$("rushQty").value=rushN(o)||1;$("ship").checked=!!o.shipping;$("bookRider").checked=!!o.bookRider;$("address").value=o.address||"";$("addrWrap").hidden=!(o.shipping||o.bookRider);$("shipAmt").value=o.shipping||CAT.ship||60;
   document.body.classList.remove("itemopen");notesOpen=false;setDelivery(o.delivery||(o.shipping?"jnt":o.bookRider?"grab":""),true);$("bookRider").checked=!!o.bookRider;syncAddr();
   itemsEl.innerHTML="";seq=0;o.items.forEach(i=>addItem(i));
   $("save").textContent="Update";$("saveLbl").textContent=`Editing ${ono(o.no)}`;$("cancelEdit").hidden=false;go("new");recalc();
@@ -1733,7 +1748,7 @@ function startEdit(o){
 function startReorder(o){
   resetForm();$("customer").value=o.customer;$("contact").value=o.contact||"";$("payment").value=o.payment||"";
   const futureRel=o.releaseDate&&dayKey(o.releaseDate)>=0;$("release").value=futureRel?o.releaseDate:"";$("notes").value=o.notes||"";
-  $("rush").checked=rushN(o)>0;$("rushQty").value=rushN(o)||1;$("ship").checked=!!o.shipping;$("address").value=o.address||"";$("shipAmt").value=o.shipping||CAT.ship||60;
+  $("rush").checked=rushN(o)>0;$("rushType").value=rushN(o)?(rushSame(o)?"same":"next"):"";$("rushQty").value=rushN(o)||1;$("ship").checked=!!o.shipping;$("address").value=o.address||"";$("shipAmt").value=o.shipping||CAT.ship||60;
   setDelivery(o.delivery||(o.shipping?"jnt":o.bookRider?"grab":""),true);$("bookRider").checked=!!o.bookRider;syncAddr();
   itemsEl.innerHTML="";seq=0;o.items.forEach(i=>addItem(JSON.parse(JSON.stringify(i))));
   $("customer").dispatchEvent(new Event("input"));go("new");recalc();
@@ -2002,10 +2017,10 @@ function parseOrderForm(txt){
   return out;
 }
 var pfUndo=null;
-function pfSnap(){return {customer:$("customer").value,contact:$("contact").value,payment:$("payment").value,notes:$("notes").value,address:$("address").value,rush:$("rush").checked,rushQty:$("rushQty").value,ship:$("ship").checked,bookRider:$("bookRider").checked,delivery:$("delSeg").dataset.v||"",items:readItems()};}
+function pfSnap(){return {customer:$("customer").value,contact:$("contact").value,payment:$("payment").value,notes:$("notes").value,address:$("address").value,rush:$("rush").checked,rushType:$("rushType").value,rushQty:$("rushQty").value,ship:$("ship").checked,bookRider:$("bookRider").checked,delivery:$("delSeg").dataset.v||"",items:readItems()};}
 function pfRestore(s){
   ["customer","contact","payment","notes","address","rushQty"].forEach(k=>$(k).value=s[k]);
-  setDelivery(s.delivery,true);$("rush").checked=s.rush;$("ship").checked=s.ship;$("bookRider").checked=s.bookRider;syncAddr();
+  setDelivery(s.delivery,true);$("rush").checked=s.rush;$("rushType").value=s.rushType||(s.rush?"next":"");$("ship").checked=s.ship;$("bookRider").checked=s.bookRider;syncAddr();
   itemsEl.innerHTML="";seq=0;s.items.forEach(i=>addItem(i));if(!s.items.length)addItem();
   $("customer").dispatchEvent(new Event("input"));recalc();
 }
@@ -2026,7 +2041,8 @@ function fillFromPaste(){
   if(loc&&!(jnt||book))notes.push(`Location: ${loc}`);
   if(del&&!jnt&&!grab&&!pick)notes.push(`Delivery: ${del}`);
   if(del||loc)got.push(jnt?"J&T delivery":"delivery");
-  if(p.rush!==undefined){const r=pfClean(p.rush);$("rush").checked=/^(y|yes|yup|oo|opo|rush|sure|please)/i.test(r);$("rushQty").value=1;got.push($("rush").checked?"rush: yes":"rush: no");}
+  if(p.rush!==undefined){const r=pfClean(p.rush);const same=/same\s*-?\s*day|today|ngayon/i.test(r),next=/next\s*-?\s*day|tomorrow|bukas/i.test(r);const yes=same||next||/^(y|yes|yup|oo|opo|rush|sure|please)/i.test(r);
+    $("rush").checked=yes;$("rushType").value=yes?(same?"same":"next"):"";$("rushQty").value=1;got.push(yes?(same?"rush: same day":"rush: next day"):"rush: no");}
   if(p.payment!==undefined){const v=p.payment.toLowerCase(),pay=/bpi/.test(v)?"bpi":/g\s*-?\s*cash|\bgc\b/.test(v)?"gcash":"";
     if(pay&&[...$("payment").options].some(o=>o.value===pay)){$("payment").value=pay;got.push(pay==="bpi"?"BPI":"GCash");}else if(pfClean(p.payment))notes.push(`Payment: ${p.payment}`);}
   if(p.items.length){itemsEl.innerHTML="";seq=0;p.items.forEach(it=>addItem(it));got.push(`${p.items.length} item${p.items.length>1?"s":""} · ${p.items.reduce((a,i)=>a+i.pieces,0)} pcs`);}
@@ -2104,7 +2120,7 @@ $("save").onclick=async()=>{
   if(!customer){toast("Customer is required");$("customer").focus();return;}
   const {items,total}=recalc();
   const order={paid:0,status:"new",createdAt:new Date().toISOString(),stageAt:new Date().toISOString(),...(editing?{id:editing.id,no:editing.no,createdAt:editing.createdAt,stageAt:editing.stageAt||editing.createdAt,status:editing.status,paid:editing.paid||0}:{}),
-    customer,contact:$("contact").value.trim(),releaseDate:$("release").value,payment:$("payment").value,items,rush:$("rush").checked?Math.max(1,Number($("rushQty").value)||1):0,rushFee:($("rush").checked?Math.max(1,Number($("rushQty").value)||1):0)*RUSH,shipping:$("ship").checked?shipAmt():0,address:($("ship").checked||$("bookRider").checked)?$("address").value.trim():"",bookRider:$("bookRider").checked,delivery:$("delSeg").dataset.v||"",tracking:editing?editing.tracking||"":"",notes:$("notes").value.trim(),total};
+    customer,contact:$("contact").value.trim(),releaseDate:$("release").value,payment:$("payment").value,items,rush:$("rush").checked?Math.max(1,Number($("rushQty").value)||1):0,rushType:formRushType(),rushFee:($("rush").checked?Math.max(1,Number($("rushQty").value)||1):0)*(formRushType()==="same"?RUSH_SAME:RUSH),shipping:$("ship").checked?shipAmt():0,address:($("ship").checked||$("bookRider").checked)?$("address").value.trim():"",bookRider:$("bookRider").checked,delivery:$("delSeg").dataset.v||"",tracking:editing?editing.tracking||"":"",notes:$("notes").value.trim(),total};
   const btn=$("save");btn.disabled=true;btn.classList.add("busy");
   try{
     if(editing)await store.update(order);else await store.add(order);
@@ -2167,7 +2183,7 @@ function renderInvoice(o,mode="full"){
     const title=i.code?`<span class="ic">${esc(i.code)}</span><span class="ip" style="background:${pb};color:${pf}">${esc(i.product)}</span>`:`<span class="ic">${esc(i.product)}</span>`;
     return `<tr class="gr"><td colspan="3"><span class="fitt">${title}</span>${notes?`<small class="fits">${notes}</small>`:""}</td><td>${peso(i.line)}</td></tr>`+lines.map((l,k)=>ln(l[0],l[1],l[2],l[3],k===lines.length-1)).join("");
   }).join("");
-  const extras=(rushN(o)?`<tr class="xr"><td>${rushLabel(o).replace(/ ×\d+$/,"")}</td><td>${rushN(o)}</td><td>${peso(RUSH)}</td><td>${peso(rushFee(o))}</td></tr>`:"")+(o.shipping?`<tr class="xr"><td>J&amp;T delivery</td><td>1</td><td>${peso(o.shipping)}</td><td>${peso(o.shipping)}</td></tr>`:"");
+  const extras=(rushN(o)?`<tr class="xr"><td>${rushLabel(o).replace(/ ×\d+$/,"")}</td><td>${rushN(o)}</td><td>${peso(rushN(o)?rushFee(o)/rushN(o):rushPrice(o))}</td><td>${peso(rushFee(o))}</td></tr>`:"")+(o.shipping?`<tr class="xr"><td>J&amp;T delivery</td><td>1</td><td>${peso(o.shipping)}</td><td>${peso(o.shipping)}</td></tr>`:"");
   const acct=esc(payDetails(o)).replace(/\n/g,"<br>");
   const which=o.payment&&PAYMENTS[o.payment]?[o.payment]:["gcash","bpi"];
   const qrs=which.filter(k=>QR[k]).map(k=>`<figure class="q-${k}"><img src="${QR[k]}" alt="${PAYMENTS[k].label} QR"><figcaption>${PAYMENTS[k].label} · scan to pay</figcaption></figure>`).join("");
@@ -2282,7 +2298,7 @@ function labelHtml(o){
   const grp={};o.items.forEach(i=>{const k=i.code||i.product.replace(" Tag","").replace(" (own design)","");const g=grp[k]=grp[k]||{n:0,pcs:0,sizes:new Set()};g.n++;g.pcs+=Number(i.pieces)||0;g.sizes.add(Number(i.pieces)||0);});
   const chips=Object.entries(grp).map(([k,g])=>`<span>${esc(k)}<b>${g.n} pack${g.n===1?"":"s"}</b><i>${g.sizes.size===1?"×"+[...g.sizes][0]:g.pcs+" pcs"}</i></span>`).join("");
   const npk=o.items.length,ntg=o.items.reduce((a,i)=>a+(Number(i.pieces)||0),0);
-  return `<div class="pkg"><div class="lh"><span>BASE 605</span><span>${ono(o.no)}${rushN(o)?" · RUSH":""}</span></div><div class="ln">${esc(o.customer)}</div>${o.contact?`<div class="ld">${esc(o.contact)}</div>`:""}${deliv}</div>`;
+  return `<div class="pkg"><div class="lh"><span>BASE 605</span><span>${ono(o.no)}</span></div>${rushN(o)?`<div class="lr">${rushSame(o)?"SAME DAY RUSH":"NEXT DAY RUSH"}</div>`:""}<div class="ln">${esc(o.customer)}</div>${o.contact?`<div class="ld">${esc(o.contact)}</div>`:""}${deliv}</div>`;
 }
 function showLabels(list){labelOrders=list;labelPrev=tab;$("labels").innerHTML=list.map(labelHtml).join("");$("labelPng").style.display=list.length===1?"":"none";$("labelZip").style.display=list.length>1?"":"none";$("labelZip").textContent=`Save all ${list.length} as pictures`;labelFiles=null;go("label");fitLabels();}
 // save every label on screen as its own PNG, together in one zip
@@ -2347,7 +2363,7 @@ function renderSheet(){
     const o=orders.find(x=>x.id===sheetView.id);if(!o){closeSheet();return;}
     const paid=Number(o.paid)||0;
     el.innerHTML=`<div class="grab"></div>
-      <div class="top"><div><h2><small>${ono(o.no)}</small><button data-act="cust" class="x" style="font-size:20px;font-weight:700;color:var(--ink);padding:0;text-decoration:underline dotted var(--mute)">${esc(o.customer)}</button>${o.rush?'<span class="rushtag">RUSH</span>':""}</h2><div class="when">${fmt(o.createdAt)}</div></div><div style="display:flex;align-items:flex-start;gap:4px"><div class="pills" style="flex-direction:column;align-items:flex-end;margin:2px 0 0">${'<span class="status pay-'+payState(o)+'">'+payState(o)+'</span><span class="status '+pill(o.status)+'">'+esc(o.status)+'</span>'}</div><button class="x" data-act="close" aria-label="Close">×</button></div></div>
+      <div class="top"><div><h2><small>${ono(o.no)}</small><button data-act="cust" class="x" style="font-size:20px;font-weight:700;color:var(--ink);padding:0;text-decoration:underline dotted var(--mute)">${esc(o.customer)}</button>${rushTag(o)}</h2><div class="when">${fmt(o.createdAt)}</div></div><div style="display:flex;align-items:flex-start;gap:4px"><div class="pills" style="flex-direction:column;align-items:flex-end;margin:2px 0 0">${'<span class="status pay-'+payState(o)+'">'+payState(o)+'</span><span class="status '+pill(o.status)+'">'+esc(o.status)+'</span>'}</div><button class="x" data-act="close" aria-label="Close">×</button></div></div>
       <div class="quick">${(o.items||[]).some(i=>i.code)?`<button data-act="drafttag" class="q-tag">✎ Draft tag</button>`:""}<button data-act="edit" class="q-edit">Edit</button><button data-act="reorder" class="q-re">Duplicate</button><button data-act="cancel" class="q-cancel">${o.status==="cancelled"?"Un-cancel":"Cancel"}</button><button data-act="del" class="q-del">Delete</button></div>
       ${(()=>{const tg=o.items.reduce((a,i)=>a+(Number(i.pieces)||0),0),bal=Math.max(0,o.total-paid),k=o.releaseDate?dayKey(o.releaseDate):null;
         const t=(cls,n,l)=>`<div class="stile ${cls}"><b>${n}</b><span>${l}</span></div>`;
@@ -2450,7 +2466,7 @@ const custCount=c=>{const k=custKey(c);return orders.filter(o=>custKey(o.custome
 function orderCard(o){
   return `<div class="card order ${o.rush?"rush":""} ${CLOSED(o.status)?"closed":""}" data-id="${o.id}">
     <div class="head">
-      <div><div class="who">${o.no?`<span style="color:var(--mute)">${ono(o.no)}</span> `:""}<button data-act="cust">${esc(o.customer)}</button>${custCount(o.customer)>1?` <span class="note">(${custCount(o.customer)})</span>`:""}${o.rush?'<span class="rushtag">RUSH</span>':""}</div>
+      <div><div class="who">${o.no?`<span style="color:var(--mute)">${ono(o.no)}</span> `:""}<button data-act="cust">${esc(o.customer)}</button>${custCount(o.customer)>1?` <span class="note">(${custCount(o.customer)})</span>`:""}${rushTag(o)}</div>
         <div class="when">${fmt(o.createdAt)}${o.releaseDate?` · <span class="rel ${!CLOSED(o.status)&&dayKey(o.releaseDate)<0?"late":""}">release ${fmtDate(o.releaseDate)}</span>`:""}</div></div>
       <div><div class="amt">${peso(o.total)}</div>${pillsOf(o)}</div>
     </div>
@@ -2493,7 +2509,7 @@ function trow(o,g){
   else if(g.key==="hand")right=o.status==="messaged for pickup"?"waiting pickup":(o.shipping?"ship J&T":"for pickup");
   else{late=lateRel;right=o.releaseDate?(lateRel?`${-rel}d overdue`:rel===0?"today":rel===1?"tomorrow":fmtDate(o.releaseDate).replace(/^\w+, /,"")):"no date";}
   const balTag=g.key!=="pay"&&bal>0?`<span class="baltag" title="Not fully paid">${(Number(o.paid)||0)>0?peso(bal)+" bal":"unpaid"}</span>`:"";
-  return `<div class="trow" data-id="${o.id}" draggable="true"><span class="tn"><span class="tno">${ono(o.no)}</span><b>${esc(o.customer)}</b>${rushN(o)?'<span class="rushtag">RUSH</span>':""} <i>${esc(codesOf(o))}</i></span>${balTag}${right?`<span class="tr${late?" late":""}">${right}</span>`:""}${extra}</div>`;
+  return `<div class="trow" data-id="${o.id}" draggable="true"><span class="tn"><span class="tno">${ono(o.no)}</span><b>${esc(o.customer)}</b>${rushTag(o)} <i>${esc(codesOf(o))}</i></span>${balTag}${right?`<span class="tr${late?" late":""}">${right}</span>`:""}${extra}</div>`;
 }
 function renderToday(){
   const active=orders.filter(o=>!CLOSED(o.status));
@@ -2515,6 +2531,7 @@ function renderToday(){
   $("todayLists").innerHTML=TGROUPS.map(g=>{
     let list=active.filter(g.test);
     if(g.key==="chase")list.sort((a,b)=>daysIn(b)-daysIn(a));else list.sort(sortRel);
+    list.sort((a,b)=>(rushN(b)&&rushSame(b)?1:0)-(rushN(a)&&rushSame(a)?1:0));
     const lateN=g.key==="chase"?list.filter(o=>daysIn(o)>=2).length:list.filter(o=>o.releaseDate&&dayKey(o.releaseDate)<0).length;
     const names=list.slice(0,3).map(o=>o.customer.split(/\s+/)[0]).join(", ")+(list.length>3?` +${list.length-3}`:"");
     const hint=!list.length?"nothing here":(lateN?`<b>${lateN} ${g.key==="chase"?"waiting 2+ days":"overdue"}</b> · `:"")+esc(names);
@@ -2532,15 +2549,15 @@ $("tgAll").onclick=()=>{const all=tShut.size>=TGROUPS.length;tShut=all?new Set()
 const QQ={prod:null,code:"",qty:30,designs:1,rush:false,jnt:false};
 const qqProds=()=>CAT.products.filter(p=>!/print only/i.test(p.name));
 function qqProdForCode(c){c=String(c||"").toUpperCase().replace(/\s+/g,"");const m=/^([A-Z]+)/.exec(c);if(!m)return null;return CAT.products.find(p=>(p.sets||[]).some(st=>String(st.p).toUpperCase()===m[1]))||null;}
-function qqCalc(){const p=QQ.prod||qqProds()[0];const base=Number(p.price)||0,add=piecesAddon(QQ.qty),each=base+add,items=each*QQ.designs,rush=QQ.rush?RUSH:0,ship=QQ.jnt?(Number(CAT.ship)||0):0,tags=QQ.qty*QQ.designs;
-  const ready=QQ.rush?addWorkingDays(1):addWorkingDays(CAT.leadTiers[tierFor(tags)].days);return {p,base,add,each,items,rush,ship,total:items+rush+ship,tags,sheets:Math.ceil(tags/10),ready};}
+function qqCalc(){const p=QQ.prod||qqProds()[0];const base=Number(p.price)||0,add=piecesAddon(QQ.qty),each=base+add,items=each*QQ.designs,rush=QQ.rush==="same"?RUSH_SAME:QQ.rush?RUSH:0,ship=QQ.jnt?(Number(CAT.ship)||0):0,tags=QQ.qty*QQ.designs;
+  const ready=QQ.rush==="same"?isoOf(new Date()):QQ.rush?addWorkingDays(1):addWorkingDays(CAT.leadTiers[tierFor(tags)].days);return {p,base,add,each,items,rush,ship,total:items+rush+ship,tags,sheets:Math.ceil(tags/10),ready};}
 function openQuote(){sheetView=null;if(!QQ.prod)QQ.prod=qqProds().find(p=>/standard/i.test(p.name))||qqProds()[0];drawQuoteForm();$("sheetBg").classList.add("show");}
 function drawQuoteForm(){const r=qqCalc(),fd=d=>new Date(d+"T12:00").toLocaleDateString("en-PH",{weekday:"short",month:"short",day:"numeric"});
   $("sheet").innerHTML=`<div class="qq"><h3 style="margin:0 0 2px">Quick quote</h3><div class="note">Uses your Catalog prices</div>
   <div class="qql">TYPE</div><div class="qqchips">${qqProds().map((p,i)=>`<button type="button" data-qp="${i}" class="${p===QQ.prod?"on":""}">${esc(p.name.replace(/\s*tags?\b.*$/i,""))}</button>`).join("")}</div>
   <div class="qql">CODE <span>(optional · shows the design on the quote)</span></div><input id="qqCode" value="${esc(QQ.code)}" placeholder="e.g. SP19" autocapitalize="characters" autocomplete="off">
   <div class="qql">HOW MANY TAGS PER DESIGN</div><div class="qqchips">${[30,60,90,100,150,200].map(n=>`<button type="button" data-qn="${n}" class="${QQ.qty===n?"on":""}">${n}</button>`).join("")}<input id="qqQty" type="number" inputmode="numeric" min="1" placeholder="other" value="${[30,60,90,100,150,200].includes(QQ.qty)?"":QQ.qty}"></div>
-  <div class="qqrow"><span>Designs</span><span class="qqstep"><button type="button" data-qd="-1">−</button><b>${QQ.designs}</b><button type="button" data-qd="1">+</button></span><label><input type="checkbox" id="qqRush" ${QQ.rush?"checked":""}> Rush</label><label><input type="checkbox" id="qqJnt" ${QQ.jnt?"checked":""}> J&amp;T</label></div>
+  <div class="qqrow"><span>Designs</span><span class="qqstep"><button type="button" data-qd="-1">−</button><b>${QQ.designs}</b><button type="button" data-qd="1">+</button></span><select id="qqRush" aria-label="Rush" class="qqsel"><option value="" ${!QQ.rush?"selected":""}>No rush</option><option value="next" ${QQ.rush==="next"?"selected":""}>Rush · next day</option><option value="same" ${QQ.rush==="same"?"selected":""}>Rush · same day</option></select><label><input type="checkbox" id="qqJnt" ${QQ.jnt?"checked":""}> J&amp;T</label></div>
   <div class="qqsum"><div><span>Total</span><b>${peso(r.total)}</b></div><small>${r.tags} tags · ${r.sheets} sheets · ready by ${fd(r.ready)}</small></div>
   <button type="button" class="psave" id="qqMake">Make quote picture</button></div>`;
   const S=$("sheet");
@@ -2549,7 +2566,7 @@ function drawQuoteForm(){const r=qqCalc(),fd=d=>new Date(d+"T12:00").toLocaleDat
   S.querySelectorAll("[data-qd]").forEach(b=>b.onclick=()=>{QQ.designs=Math.max(1,Math.min(20,QQ.designs+ +b.dataset.qd));drawQuoteForm();});
   $("qqQty").onchange=e=>{const v=Math.round(Number(e.target.value));if(v>0){QQ.qty=v;drawQuoteForm();}};
   $("qqCode").onchange=e=>{QQ.code=e.target.value.toUpperCase().replace(/\s+/g,"");const p=qqProdForCode(QQ.code);if(p&&qqProds().includes(p))QQ.prod=p;drawQuoteForm();};
-  $("qqRush").onchange=e=>{QQ.rush=e.target.checked;drawQuoteForm();};$("qqJnt").onchange=e=>{QQ.jnt=e.target.checked;drawQuoteForm();};
+  $("qqRush").onchange=e=>{QQ.rush=e.target.value||false;drawQuoteForm();};$("qqJnt").onchange=e=>{QQ.jnt=e.target.checked;drawQuoteForm();};
   $("qqMake").onclick=drawQuoteCard;}
 let qqFile=null;
 function drawQuoteCard(){const r=qqCalc(),fd=d=>new Date(d+"T12:00").toLocaleDateString("en-PH",{weekday:"short",month:"short",day:"numeric"}),pn=r.p.name.replace(/\s*\(.*?\)/,"").replace(/\s*tags?$/i,"");
@@ -2557,7 +2574,7 @@ function drawQuoteCard(){const r=qqCalc(),fd=d=>new Date(d+"T12:00").toLocaleDat
   const row=(k,v)=>`<div class="qr"><span>${k}</span><span>${v}</span></div>`;
   let rows=row(`${QQ.designs>1?QQ.designs+" designs × first":"First"} ${BASE_PIECES} tags`,peso(r.base*QQ.designs));
   if(r.add)rows+=row(`Extra ${QQ.qty-BASE_PIECES} tags${QQ.designs>1?" × "+QQ.designs:""}`,peso(r.add*QQ.designs));
-  if(r.rush)rows+=row("Rush",peso(r.rush));if(r.ship)rows+=row("J&amp;T shipping",peso(r.ship));
+  if(r.rush)rows+=row(QQ.rush==="same"?"Rush · same day":"Rush · next day",peso(r.rush));if(r.ship)rows+=row("J&amp;T shipping",peso(r.ship));
   qqFile=null;
   $("sheet").innerHTML=`<div class="qq"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><button type="button" class="ghost" id="qqBack" style="padding:6px 10px">‹ Edit</button><b>Quote</b><span class="note" style="margin-left:auto">save or screenshot this</span></div>
   <div class="qcard" id="qcard"><div class="qch"><img src="${LOGO}" alt=""><div><b>base605</b><small>Christmas tags · Quote · ${now.toLocaleDateString("en-PH",{month:"short",day:"numeric"})}</small></div><span class="qfl">❄</span><span class="qfl q2">❄</span></div>
@@ -2567,7 +2584,7 @@ function drawQuoteCard(){const r=qqCalc(),fd=d=>new Date(d+"T12:00").toLocaleDat
   <div class="qvalid">Quote valid for 48 hours</div></div></div>
   <div class="qqbtns"><button type="button" class="psave" id="qqSave">⬇ Save to Photos</button><button type="button" class="ghost" id="qqStart">Start order</button></div></div>`;
   $("qqBack").onclick=drawQuoteForm;
-  $("qqStart").onclick=()=>{closeSheet();resetForm();itemsEl.innerHTML="";seq=0;for(let i=0;i<QQ.designs;i++)addItem({product:r.p.name,code:i===0?QQ.code:"",pieces:QQ.qty});if(QQ.rush)$("rush").checked=true;if(QQ.jnt)setDelivery("jnt",true);recalc();go("new");toast("Quote copied into a new order");};
+  $("qqStart").onclick=()=>{closeSheet();resetForm();itemsEl.innerHTML="";seq=0;for(let i=0;i<QQ.designs;i++)addItem({product:r.p.name,code:i===0?QQ.code:"",pieces:QQ.qty});if(QQ.rush)setRush(QQ.rush==="same"?"same":"next");if(QQ.jnt)setDelivery("jnt",true);recalc();go("new");toast("Quote copied into a new order");};
   $("qqSave").onclick=async()=>{const btn=$("qqSave"),lab="⬇ Save to Photos";
     if(qqFile){const f=qqFile;qqFile=null;await shareOrDownload([f],btn,lab);return;}
     if(!window.html2canvas){toast("Picture tool didn't load — screenshot instead");return;}
@@ -2634,7 +2651,7 @@ function orderRow(o){
   return `<div class="orow${CLOSED(o.status)?" closed":""}${selIds.has(o.id)?" picked":""}" data-id="${esc(o.id)}">
   <div class="oacts"><button type="button" class="a-inv" data-oa="inv">${I('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>')}Invoice</button><button type="button" class="a-lab" data-oa="lab">${I('<path d="M3 12V4h8l10 10-8 7z"/><circle cx="7.5" cy="8" r="1.5"/>')}Label</button><button type="button" class="a-more" data-oa="more">${I('<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>')}More</button></div>
   <div class="omain"><span class="ochk"></span><span class="ono">${ono(o.no)}</span>
-   <div class="oname">${esc(o.customer)}${rushN(o)?' <span class="rushtag">RUSH</span>':""}<small>ordered ${o.createdAt?new Date(o.createdAt).toLocaleDateString("en-PH",{month:"short",day:"numeric"}):""}</small></div>
+   <div class="oname">${esc(o.customer)}${rushN(o)?" "+rushTag(o):""}<small>ordered ${o.createdAt?new Date(o.createdAt).toLocaleDateString("en-PH",{month:"short",day:"numeric"}):""}</small></div>
    <div class="ometa">${relPh} · ${items}</div>
    <div class="oitems"><b>${items}</b><small>${esc(codes.slice(0,4).join(", "))}${codes.length>4?` +${codes.length-4}`:""}</small></div>
    <div class="orel"><b>${CLOSED(o.status)?r.txt:o.releaseDate?fmtDate(o.releaseDate):"—"}</b><small class="${r.soon&&!CLOSED(o.status)?"soon":""}">${CLOSED(o.status)?"":r.sub}</small></div>
@@ -2767,7 +2784,7 @@ function renderUpcoming(){
   let html="",last=null;
   rows.forEach(o=>{
     if(o.releaseDate!==last){last=o.releaseDate;const k=dayKey(o.releaseDate);html+=`<div class="day ${k<0?"late":""}"><span>${fmtDate(o.releaseDate)}${dayPill(k)}</span><button class="ghost" data-act="labelday" data-date="${o.releaseDate}">Labels</button></div>`;}
-    html+=`<div class="card order upcard ${o.rush?"rush":""}" data-id="${o.id}"><div class="head"><div><div class="who"><span style="color:var(--mute)">${ono(o.no)}</span> ${esc(o.customer)}${o.rush?'<span class="rushtag">RUSH</span>':""}</div><div class="when">${o.contact?esc(o.contact)+" · ":""}${o.shipping?"J&amp;T":o.bookRider?"Grab/Lalamove · we book":"Pickup"}</div></div><div>${pillsOf(o)}</div></div>
+    html+=`<div class="card order upcard ${o.rush?"rush":""}" data-id="${o.id}"><div class="head"><div><div class="who"><span style="color:var(--mute)">${ono(o.no)}</span> ${esc(o.customer)}${rushTag(o)}</div><div class="when">${o.contact?esc(o.contact)+" · ":""}${o.shipping?"J&amp;T":o.bookRider?"Grab/Lalamove · we book":"Pickup"}</div></div><div>${pillsOf(o)}</div></div>
       <div class="sum">${o.items.map(i=>`${esc(i.product).replace(" Tag","").replace(" (own design)","")}${i.code?" "+esc(i.code):""}${i.pieces?" ×"+i.pieces:""}${i.sender?" · "+esc(i.sender):""}`).join(" · ")}</div>
 </div>`;
   });
@@ -2792,7 +2809,7 @@ function renderPrint(){
       const grp=rows.filter(x=>(x.releaseDate||"")===(o.releaseDate||""));
       html+=`<div class="day ${k!==null&&k<0?"late":""}"><span>${o.releaseDate?fmtDate(o.releaseDate):"No release date"} ${dayPill(k)}<span class="sheets">${sheetsText(grp)} · ${tagsOf(grp)} pcs${grp.some(x=>x.rush)?' · <span style="color:var(--danger)">'+grp.filter(x=>x.rush).length+' rush</span>':""}</span></span><button class="ghost" data-act="printday" data-date="${o.releaseDate||""}">Mark all printed</button></div><div class="pl">`;}
     const tg=o.items.reduce((a,i)=>a+(Number(i.pieces)||0),0),sh=o.items.reduce((a,i)=>a+Math.ceil((Number(i.pieces)||0)/10),0);
-    html+=`<details class="${o.rush?"rush":""}" data-id="${o.id}" ${printOpen.has(o.id)?"open":""}><summary><div><div class="name">${esc(o.customer)} <span class="note">${ono(o.no)}</span>${o.rush?'<span class="rushtag">RUSH</span>':""}${(()=>{const t=Number(o.total)||0,pd=Number(o.paid)||0;return pd<t?`<span class="baltag" title="Not fully paid">${pd>0?peso(t-pd)+" bal":"unpaid"}</span>`:"";})()}</div><small>${o.items.length} design${o.items.length===1?"":"s"} · ${tg} tags · ${sh} sheet${sh===1?"":"s"} · ${(()=>{const m={},ord=[];o.items.forEach(i=>{const k=i.code||i.product.replace(" Tag","");if(!(k in m)){m[k]=0;ord.push(k);}m[k]++;});return ord.map(k=>esc(k)+(m[k]>1?" ×"+m[k]:"")).join(", ");})()}</small></div><button class="ghost" data-act="next">Printed</button></summary><div class="sub">${o.items.map(i=>`<div class="r"><span class="code">${esc(i.code||"—")}</span><div>${esc(i.product)} · ${i.pieces} pcs (${Math.ceil((Number(i.pieces)||0)/10)} sheet${Math.ceil((Number(i.pieces)||0)/10)===1?"":"s"})<small>${i.sender?`Name: <b>${esc(i.sender)}</b>`:""}${i.greeting?`${i.sender?" · ":""}“${esc(i.greeting)}”`:""}${i.extra?` · <b>${esc(i.extra)}</b>`:""}</small></div></div>`).join("")}</div></details>`;
+    html+=`<details class="${o.rush?"rush":""}" data-id="${o.id}" ${printOpen.has(o.id)?"open":""}><summary><div><div class="name">${esc(o.customer)} <span class="note">${ono(o.no)}</span>${rushTag(o)}${(()=>{const t=Number(o.total)||0,pd=Number(o.paid)||0;return pd<t?`<span class="baltag" title="Not fully paid">${pd>0?peso(t-pd)+" bal":"unpaid"}</span>`:"";})()}</div><small>${o.items.length} design${o.items.length===1?"":"s"} · ${tg} tags · ${sh} sheet${sh===1?"":"s"} · ${(()=>{const m={},ord=[];o.items.forEach(i=>{const k=i.code||i.product.replace(" Tag","");if(!(k in m)){m[k]=0;ord.push(k);}m[k]++;});return ord.map(k=>esc(k)+(m[k]>1?" ×"+m[k]:"")).join(", ");})()}</small></div><button class="ghost" data-act="next">Printed</button></summary><div class="sub">${o.items.map(i=>`<div class="r"><span class="code">${esc(i.code||"—")}</span><div>${esc(i.product)} · ${i.pieces} pcs (${Math.ceil((Number(i.pieces)||0)/10)} sheet${Math.ceil((Number(i.pieces)||0)/10)===1?"":"s"})<small>${i.sender?`Name: <b>${esc(i.sender)}</b>`:""}${i.greeting?`${i.sender?" · ":""}“${esc(i.greeting)}”`:""}${i.extra?` · <b>${esc(i.extra)}</b>`:""}</small></div></div>`).join("")}</div></details>`;
   });
   el.innerHTML=html+"</div>";
 }
@@ -2910,7 +2927,7 @@ let catDraft=null;
 function renderCatalog(){
   try{renderPasscode();renderBackupCard();}catch(e){console.error(e)}
   catDraft=JSON.parse(JSON.stringify(CAT));
-  $("catBase").value=catDraft.basePieces;$("catStep").value=catDraft.stepPrice;$("catRush").value=catDraft.rush;$("catShip").value=catDraft.ship;$("catLead").value=catDraft.leadDays||0;
+  $("catBase").value=catDraft.basePieces;$("catStep").value=catDraft.stepPrice;$("catRush").value=catDraft.rush;$("catRushSame").value=catDraft.rushSame!=null?catDraft.rushSame:150;$("catShip").value=catDraft.ship;$("catLead").value=catDraft.leadDays||0;
   $("catTiers").innerHTML=(catDraft.leadTiers||[]).map((t,i)=>`<div class="row" style="grid-template-columns:1fr 1fr;margin-bottom:6px"><input data-ti="${i}" data-tk="max" type="number" min="0" inputmode="numeric" placeholder="and up" value="${t.max||""}"><input data-ti="${i}" data-tk="days" type="number" min="1" inputmode="numeric" value="${t.days}"></div>`).join("");
   $("catGcash").value=catDraft.payments.gcash||"";$("catBpi").value=catDraft.payments.bpi||"";
   $("msgHelp").textContent=MSG_HELP;
@@ -2953,7 +2970,7 @@ $("catSave").onclick=async()=>{
   catDraft.messages={};Object.keys(MSG_LABELS).forEach(k=>catDraft.messages[k]=$("msg_"+k).value.trim()||DEFAULT_CATALOG.messages[k]);
   catDraft.leadDays=Math.max(0,Number($("catLead").value)||0);
   catDraft.leadTiers=[...$("catTiers").querySelectorAll('input[data-tk="max"]')].map(inp=>{const i=inp.dataset.ti;const days=Number($("catTiers").querySelector(`input[data-ti="${i}"][data-tk="days"]`).value)||1;return {max:Number(inp.value)||0,days};}).filter((t,i,a)=>t.days>0);catDraft.customers=CAT.customers||{};
-  catDraft.basePieces=Number($("catBase").value)||30;catDraft.stepPrice=Number($("catStep").value)||0;catDraft.rush=Number($("catRush").value)||0;catDraft.ship=Number($("catShip").value)||0;
+  catDraft.basePieces=Number($("catBase").value)||30;catDraft.stepPrice=Number($("catStep").value)||0;catDraft.rush=Number($("catRush").value)||0;catDraft.rushSame=Number($("catRushSame").value)||0;catDraft.ship=Number($("catShip").value)||0;
   catDraft.payments={gcash:$("catGcash").value.trim(),bpi:$("catBpi").value.trim()};
   ['lockHash','lockLen','lastBackup'].forEach(k=>{if(CAT[k]!==undefined)catDraft[k]=CAT[k];else delete catDraft[k];});
   catDraft.pickups=(catDraft.pickups||[]).filter(p=>p.name.trim()&&p.address.trim());
