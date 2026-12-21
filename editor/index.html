@@ -832,6 +832,65 @@ body{background-color:#F3F0EB;background-image:none}
   .pzx input{flex:1;accent-color:#24201c;height:32px}
   .pzx button{border:1px solid #E2DBD2;background:#fff;border-radius:10px;padding:8px 11px;font:inherit;font-size:13px;font-weight:700;color:#24201c}
 }@media (max-width:899px){.plockask{display:flex;align-items:center;gap:10px;background:#FFF4DC;border:1px solid #E9C77B;border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:13.5px;color:#5a3d00}.plockask span{flex:1}.plockask button{border:0;background:#24201c;color:#fff;border-radius:9px;padding:8px 12px;font:inherit;font-weight:800;font-size:13px}}
+
+/* ===== v20.3: desktop editor dark mode (Photoshop-like) ===== */
+.psmode{display:none}
+@media (min-width:900px){
+  body.in-ed .psmode{display:block;order:3;font-size:15px}
+  body.psdark.in-ed{background:#1f1f1f}
+  body.psdark.in-ed #vEd .ed.fig{background:#1f1f1f!important;color:#e4e4e4}
+  body.psdark.in-ed #vEd .edhead.redbar,body.psdark.in-ed .psopt,body.psdark.in-ed .pstools,body.psdark.in-ed .pstabs,body.psdark.in-ed .psstatus{background:#2a2a2a!important;border-color:#1a1a1a!important;color:#e4e4e4}
+  body.psdark.in-ed .psright,body.psdark.in-ed .psright>.panel,body.psdark.in-ed .psright>.layers{background:#323232!important;border-color:#1a1a1a!important;color:#e4e4e4}
+  body.psdark.in-ed .pshd,body.psdark.in-ed .psfoot{background:#2a2a2a;border-color:#1a1a1a;color:#e4e4e4}
+  body.psdark.in-ed #vEd .redbar .code,body.psdark.in-ed .dcrumb b,body.psdark.in-ed #vEd .ed.fig b,body.psdark.in-ed #vEd .ed.fig h3,body.psdark.in-ed #vEd .ed.fig h4{color:#e4e4e4}
+  body.psdark.in-ed .dcrumb .rel,body.psdark.in-ed #vEd .redbar .pill{background:#3a3a3a;color:#bdbdbd}
+  body.psdark.in-ed #vEd .redbar .back{color:#bdbdbd}
+  body.psdark.in-ed .pshint,body.psdark.in-ed .psstatus,body.psdark.in-ed .pshd span,body.psdark.in-ed #vEd .ed.fig .xl,body.psdark.in-ed #vEd .ed.fig .note,body.psdark.in-ed #vEd .ed.fig .pct,body.psdark.in-ed #vEd .ed.fig .lab,body.psdark.in-ed #vEd .ed.fig small,body.psdark.in-ed #vEd .ed.fig em{color:#9a9a9a!important}
+  body.psdark.in-ed .pshint b{color:#e4e4e4}
+  body.psdark.in-ed #vEd .ed.fig input:not([type=checkbox]):not([type=range]):not([type=color]),body.psdark.in-ed #vEd .ed.fig textarea,body.psdark.in-ed #vEd .ed.fig select{background:#232323!important;color:#e4e4e4!important;border-color:#4a4a4a!important}
+  body.psdark.in-ed #vEd .ed.fig button:not(.psnext):not(.cuttop):not(.psunlock):not(.delchip):not(.sw):not([class*="cdot"]){background-color:#3a3a3a;color:#e4e4e4;border-color:#4a4a4a}
+  body.psdark.in-ed #vEd .ed.fig button[aria-pressed="true"]:not(.sw){background-color:#5a5a5a!important;color:#fff!important}
+  body.psdark.in-ed .pstools button{background:none!important}
+  body.psdark.in-ed .pstools button[aria-pressed="true"]{background:#4a4a4a!important}
+  body.psdark.in-ed .pstools svg,body.psdark.in-ed .psfoot svg,body.psdark.in-ed .qbar svg,body.psdark.in-ed .uico{stroke:#e4e4e4}
+  body.psdark.in-ed .psfoot button,body.psdark.in-ed .qbar .qb{background:none!important}
+  body.psdark.in-ed .pstabs .tagrail button{background:none!important;color:#9a9a9a!important}
+  body.psdark.in-ed .pstabs .tagrail button[aria-current="true"]{background:#1f1f1f!important;color:#fff!important}
+  body.psdark.in-ed .psright .lyr{background:none!important;color:#e4e4e4!important;border-color:#2a2a2a!important}
+  body.psdark.in-ed .psright .lyr[aria-current="true"]{background:#2d5f8a!important;color:#fff!important}
+  body.psdark.in-ed .psright .lyr .ic{background:#e9e9e9;color:#333;border-color:#555}
+  body.psdark.in-ed .psright .lyr *{color:inherit}
+  body.psdark.in-ed .lyr .lv,body.psdark.in-ed .lyr .lk2{color:#bdbdbd}
+  body.psdark.in-ed #vEd .redbar .saved:not([data-s]){background:#2f3b33;border-color:#2f3b33;color:#8fd3a5}
+  body.psdark.in-ed .psopt .qls{border-color:#4a4a4a}.psopt .qls span{color:inherit}
+  body.psdark.in-ed .psopt .qls button{background:none!important}
+  body.psdark.in-ed .psright>.panel>.box{border-color:#2a2a2a!important}
+  body.psdark.in-ed .dthis button{background:#3a3a3a;color:#e4e4e4;border-color:#4a4a4a}
+  body.psdark.in-ed #vEd .ed.fig label,body.psdark.in-ed #vEd .ed.fig label *{color:#e4e4e4!important}
+  body.psdark.in-ed #vEd .redbar .back{background:none!important}
+}
+
+@media (min-width:900px){
+  body.in-ed #btnCutTop{display:none!important}
+  .pssteps{display:flex;gap:4px;margin-right:6px}.pssteps i{font-style:normal;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#F3EEE8;color:#9a9087}
+  .pssteps i.on{background:#24201c;color:#fff}.pssteps i.done{background:#E6F4EA;color:#1E6B3A}
+  .psstatus .pscut{border:1px solid #E2DBD2;background:#fff;border-radius:9px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer;color:#1E6B3A}
+  .psstatus .psproof.main{border:0;background:#922B2C;color:#fff;border-radius:10px;padding:9px 22px;font-size:15px;font-weight:800;box-shadow:0 2px 8px rgba(146,43,44,.3)}
+  .psstatus .pscut.main{border:0;background:#1E6B3A;color:#fff;border-radius:10px;padding:9px 22px;font-size:15px;font-weight:800;box-shadow:0 2px 8px rgba(30,107,58,.3)}
+  .psstatus .psnext.sub{background:#fff;color:#24201c;border:1px solid #E2DBD2;box-shadow:none;font-size:13px;padding:6px 12px}
+  body.in-ed:not(.dshell-o) .pscut,body.in-ed:not(.dshell-o) .pssteps{display:none}
+  body.psdark.in-ed .pssteps i{background:#3a3a3a;color:#9a9a9a}body.psdark.in-ed .pssteps i.on{background:#e4e4e4;color:#1f1f1f}body.psdark.in-ed .pssteps i.done{background:#2f3b33;color:#8fd3a5}
+  body.psdark.in-ed .psstatus .pscut:not(.main){background:#3a3a3a;border-color:#4a4a4a;color:#8fd3a5}
+  body.psdark.in-ed .psstatus .psnext.sub{background:#3a3a3a;color:#e4e4e4;border-color:#4a4a4a}
+}
+
+@media (min-width:900px){
+  body.in-ed .psmode{display:inline-flex!important;order:3;background:#F3EEE8;border-radius:10px;padding:3px;gap:2px}
+  body.in-ed .psmode button{border:0!important;background:none!important;border-radius:8px;padding:6px 11px;font:inherit;font-size:13px;font-weight:700;color:#8a8078!important;cursor:pointer;box-shadow:none!important}
+  body.in-ed .psmode button[aria-pressed="true"]{background:#fff!important;color:#24201c!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+  body.psdark.in-ed .psmode{background:#1f1f1f}
+  body.psdark.in-ed .psmode button[aria-pressed="true"]{background:#4a4a4a!important;color:#fff!important}
+}
 </style>
 
 <header class="top">
@@ -839,7 +898,7 @@ body{background-color:#F3F0EB;background-image:none}
   <div class="wrap topin">
     <div class="brand">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--pine)" d="M12 11c-2-4-6-6-9-5 2 1 2 3 1 4 2 0 3 1 3 3 1-1 3-2 5-2Zm0 0c2-4 6-6 9-5-2 1-2 3-1 4-2 0-3 1-3 3-1-1-3-2-5-2Z"/><circle cx="9.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="14.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="12" cy="19" r="2.6" fill="var(--red)"/></svg>
-      base605 <small><span class="tedl">Tag editor </span><span style="font-size:11px;opacity:.55">v20.2</span></small>
+      base605 <small><span class="tedl">Tag editor </span><span style="font-size:11px;opacity:.55">v20.5</span></small>
     </div>
     <a class="toapp" href="../" aria-label="Back to the order app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Order app</a>
     <nav class="tabs" role="tablist">
@@ -879,12 +938,13 @@ body{background-color:#F3F0EB;background-image:none}
   <section id="vEd" class="wrap" hidden>
     <div class="ed fig">
       <div class="edhead redbar">
-        <span class="dbrand">base605 <small>v20.2</small></span>
+        <span class="dbrand">base605 <small>v20.5</small></span>
         <button class="back" id="btnBack" type="button">← Designs</button>
         <span class="code" id="edCode">SP14</span>
         <span class="pill" id="edTier">Standard ₱250</span>
         <button type="button" class="saved" id="edSaved" aria-live="polite"></button>
         <span class="dcrumb" id="dCrumb" hidden></span>
+        <span class="psmode" id="psMode" role="group" aria-label="Light or dark mode"><button type="button" data-m="light" aria-pressed="true">☀️ Light</button><button type="button" data-m="dark" aria-pressed="false">🌙 Dark</button></span>
         <button type="button" class="dmore" id="dMore" hidden title="Order actions">•••</button>
         <button type="button" class="cuttop" id="btnCutTop" hidden>✂ Send order to Cutter</button>
         <button class="ib lnk" type="button" id="btnLink" hidden aria-label="Link to an order">🔗</button><span class="undo"><button class="ib" type="button" id="btnUndo" aria-label="Undo" title="Undo (Ctrl/⌘ Z)" disabled><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="ib" type="button" id="btnRedo" aria-label="Redo" title="Redo (Ctrl/⌘ Shift Z)" disabled><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></span>
@@ -909,7 +969,8 @@ body{background-color:#F3F0EB;background-image:none}
       <div class="pstabs" id="psTabs"></div>
       <div class="psright" id="psRight"></div>
       <div class="psstatus" id="psStatus"><span class="pss" id="psSize">2 × 3.5 in</span><span class="psopts" id="psOpts"></span><span class="sp"></span>
-        <button type="button" class="psprev" id="psPrev">‹ Prev</button><span class="pspos" id="psPos"></span><button type="button" class="psnext" id="psNext">Next tag ›</button><button type="button" class="psproof" id="psProof">📄 Proof sheet</button></div>
+        <span class="pssteps" id="psSteps"><i data-s="1">1 Edit tags</i><i data-s="2">2 Proof sheet</i><i data-s="3">3 Cutter</i></span>
+        <button type="button" class="psprev" id="psPrev">‹ Prev</button><span class="pspos" id="psPos"></span><button type="button" class="psnext" id="psNext">Next tag ›</button><button type="button" class="psproof" id="psProof">📄 Proof sheet</button><button type="button" class="pscut" id="psCut">✂ Send to Cutter</button></div>
       <div class="panel" id="propsPanel">
         <button class="sheeth" id="sheetHandle" type="button" aria-label="Show or hide controls"><span></span><b id="sheetTitle">Tap a text on the tag</b></button><div class="ptabs" id="pTabs"></div><div class="pfont" id="pFont" hidden></div><div class="psz" id="pSize" hidden></div><div class="ppal" id="pPal" hidden></div>
         <div class="box obox" id="oBox" hidden></div>
@@ -1552,7 +1613,7 @@ $("mClose").onclick=function(){$("modal").hidden=true;var u=$("mImg").src;if(u.i
 
 /* ---------- views ---------- */
 var view="cat";
-function show(v){view=v;if(v!=="ed"){document.body.classList.remove("pclean","dshell-o");mtool=null}if(v!=="ed"){document.body.classList.remove("mtools");delete document.body.dataset.mtool}document.body.classList.toggle("in-ed",v==="ed");$("vCat").hidden=v!=="cat";$("vEd").hidden=v!=="ed";$("vDr").hidden=v!=="dr";$("vOr").hidden=v!=="or";$("vAd").hidden=v!=="ad";$("tabAd").setAttribute("aria-selected",String(v==="ad"));
+function show(v){view=v;try{if(v!=="ed")document.body.classList.remove("psdark")}catch(_){}if(v!=="ed"){document.body.classList.remove("pclean","dshell-o");mtool=null}if(v!=="ed"){document.body.classList.remove("mtools");delete document.body.dataset.mtool}document.body.classList.toggle("in-ed",v==="ed");$("vCat").hidden=v!=="cat";$("vEd").hidden=v!=="ed";$("vDr").hidden=v!=="dr";$("vOr").hidden=v!=="or";$("vAd").hidden=v!=="ad";$("tabAd").setAttribute("aria-selected",String(v==="ad"));
   var tabFor=v==="ed"?(octx?"or":"cat"):v;
   $("tabOr").setAttribute("aria-selected",String(tabFor==="or"));$("tabCat").setAttribute("aria-selected",String(tabFor==="cat"));$("tabDr").setAttribute("aria-selected",String(tabFor==="dr"));
   window.scrollTo(0,0);if(v==="ed")sizeStage()}
@@ -2385,14 +2446,19 @@ function psShell(){var on=!isPhone()&&view==="ed";if(on===psOn){if(on)psUpdate()
     $("psTabs").appendChild(rail);$("psOpt").appendChild(q);$("psOpts").appendChild(ob)}
   else if(wasOn){var st=$("stage");fig.insertBefore(lb,st);fig.appendChild(pp);lb.insertBefore(rail,lb.firstChild);st.insertBefore(q,st.firstChild);fig.insertBefore(ob,lb);document.body.dataset.dtab=dtab||"text"}
   setTimeout(sizeStage,0);if(on)psUpdate()}
-function psUpdate(){var hasT=selKind==="text"&&sel>=0&&cur&&editable(sel);$("psHint").hidden=hasT;
+function psUpdate(){try{applyPsDark()}catch(_){}var hasT=selKind==="text"&&sel>=0&&cur&&editable(sel);$("psHint").hidden=hasT;
   var hint=!cur?"":selKind==="design"?"Design · drag the artwork to move it · settings are on the right":selKind==="paper"?"Paper · pick the paper on the right":selKind==="text"&&sel>=0&&!editable(sel)?'🔒 This text is locked <button type="button" class="psunlock" id="psUnlock">Unlock it</button>':"Click a text on the tag to edit it · <b>T</b> adds a new text";
   $("psHint").innerHTML=hint;
   [].forEach.call(document.querySelectorAll('#psTools [data-pt="eye"]'),function(b){b.disabled=!hasT});
   $("psChip").style.background=hasT?layerFillOf(sel):"#fff";
   var l=sel>=0&&cur?cur.card.layers[sel]:null;$("psPropsSub").textContent=selKind==="design"?"Design":selKind==="paper"?"Paper":l?layerName(l):"";
   var n=cur?cur.card.layers.filter(function(x){return x.role!=="d"}).length+2:0;$("psLayN").textContent=n||"";
-  if(octx&&cur){var k=octx.ids.indexOf(cur.draftId);$("psPrev").disabled=k<=0;$("psPos").textContent="tag "+(k+1)+" of "+octx.ids.length;$("psNext").textContent=k<octx.ids.length-1?"Next: tag "+(k+2)+" ›":"Proof sheet ›"}
+  if(octx&&cur){var k=octx.ids.indexOf(cur.draftId),last=k>=octx.ids.length-1;$("psPrev").disabled=k<=0;$("psPos").textContent="tag "+(k+1)+" of "+octx.ids.length;
+    var stOf=function(id){var d=wdb.peek(id)||{};return id===cur.draftId?(cur.status||d.status):d.status},sts=octx.ids.map(stOf),
+      appr=sts.every(function(x){return x==="approved"||x==="printed"}),sent=sts.some(function(x){return x==="sent"})||appr,step=appr?3:(last||sent)?2:1;
+    $("psNext").hidden=last;$("psNext").textContent="Next: tag "+(k+2)+" ›";$("psNext").classList.toggle("sub",step>1);
+    $("psProof").classList.toggle("main",step===2);$("psCut").classList.toggle("main",step===3);
+    [].forEach.call(document.querySelectorAll("#psSteps i"),function(e){var n=+e.dataset.s;e.className=n===step?"on":n<step?"done":""})}
   if(cur)$("psSize").textContent=(cur.card.orient==="L"?"3.5 × 2 in":"2 × 3.5 in")+" · "+dispCode(cur.code);
   var qb=$("qBar");if(qb&&!hasT)qb.hidden=true}
 $("psPrev").onclick=function(){$("bOPrev").click()};
@@ -2400,6 +2466,7 @@ $("psOpt").addEventListener("click",function(e){if(!e.target.closest("#psUnlock"
   if(l.edit)delete cur.unlocked[i];else cur.unlocked[i]=true;markDirty();buildFields();sel=i;selKind="text";applySel();buildLayers();renderTools();toast("Unlocked · you can edit it now");try{draw()}catch(_){}});
 $("psNext").onclick=function(){var k=octx?octx.ids.indexOf(cur&&cur.draftId):-1;if(octx&&k>=octx.ids.length-1)$("bOProof").click();else $("bONext").click()};
 $("psProof").onclick=function(){$("bOProof").click()};
+$("psCut").onclick=function(){if(octx)sendToCutter()};
 function psTool(t){if(!cur)return;
   if(t==="text"){addExtra("free")}
   else if(t==="logo"){var b=document.querySelector('#moreBtns [data-img="logo"]')||document.querySelector('#moreBtns [data-add="logo"]');if(b)b.click()}
@@ -2431,6 +2498,10 @@ document.addEventListener("keydown",function(e){if(view!=="ed"||isPhone()||!cur)
   if(k==="i"||k==="I"){e.preventDefault();psTool("eye");return}
   var dd={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];
   if(dd&&selKind==="text"&&sel>=0&&editable(sel)){e.preventDefault();var s2=lstate(sel),m=e.shiftKey?10:1;s2.dx=(s2.dx||0)+dd[0]*m;s2.dy=(s2.dy||0)+dd[1]*m;changed()}});
+
+var psDark=false;try{psDark=localStorage.getItem("b605-psdark")==="1"}catch(_){}
+function applyPsDark(){var on=psDark&&!isPhone()&&view==="ed";document.body.classList.toggle("psdark",on);[].forEach.call(document.querySelectorAll("#psMode button"),function(b){b.setAttribute("aria-pressed",String((b.dataset.m==="dark")===psDark))})}
+$("psMode").onclick=function(e){var b=e.target.closest("button[data-m]");if(!b)return;psDark=b.dataset.m==="dark";try{localStorage.setItem("b605-psdark",psDark?"1":"0")}catch(_){}applyPsDark()};
 /* eyedropper: tap a spot on the tag to take its color */
 var eyeCb=null;
 function eyedrop(cb){eyeCb=cb;document.body.classList.add("eyeon");toast("Tap a color on the tag")}
