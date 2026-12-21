@@ -894,7 +894,8 @@ body{background-color:#F3F0EB;background-image:none}
 
 /* v20.6: tidy spacing in the Properties panel */
 @media (min-width:900px){
-  body.in-ed .psright #fields .field{display:flex!important;flex-direction:column;gap:16px!important}
+  body.in-ed .psright #fields .field{display:none!important}
+  body.in-ed .psright #fields .field.sel{display:flex!important;flex-direction:column;gap:16px!important}
   body.in-ed .psright #fields .xrow{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:6px!important;margin:0!important;padding:0!important;background:none!important}
   body.in-ed .psright #fields .xrow:not(.sprow)>.xl{flex:0 0 100%!important;width:auto!important;white-space:nowrap;margin:0 0 2px!important}
   body.in-ed .psright #fields .xrow .xl{font-size:11px!important;font-weight:800!important;letter-spacing:.07em!important;text-transform:uppercase;color:#8a8078}
@@ -932,7 +933,7 @@ body{background-color:#F3F0EB;background-image:none}
   <div class="wrap topin">
     <div class="brand">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--pine)" d="M12 11c-2-4-6-6-9-5 2 1 2 3 1 4 2 0 3 1 3 3 1-1 3-2 5-2Zm0 0c2-4 6-6 9-5-2 1-2 3-1 4-2 0-3 1-3 3-1-1-3-2-5-2Z"/><circle cx="9.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="14.5" cy="15" r="2.6" fill="var(--red)"/><circle cx="12" cy="19" r="2.6" fill="var(--red)"/></svg>
-      base605 <small><span class="tedl">Tag editor </span><span style="font-size:11px;opacity:.55">v20.6</span></small>
+      base605 <small><span class="tedl">Tag editor </span><span style="font-size:11px;opacity:.55">v20.9</span></small>
     </div>
     <a class="toapp" href="../" aria-label="Back to the order app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Order app</a>
     <nav class="tabs" role="tablist">
@@ -972,7 +973,7 @@ body{background-color:#F3F0EB;background-image:none}
   <section id="vEd" class="wrap" hidden>
     <div class="ed fig">
       <div class="edhead redbar">
-        <span class="dbrand">base605 <small>v20.6</small></span>
+        <span class="dbrand">base605 <small>v20.9</small></span>
         <button class="back" id="btnBack" type="button">← Designs</button>
         <span class="code" id="edCode">SP14</span>
         <span class="pill" id="edTier">Standard ₱250</span>
@@ -2069,7 +2070,7 @@ function extraRows(l,i,w){
     b.onclick=function(){lstate(i).fill=c;changed();buildFields();focusField(i)};cr.appendChild(b)});
   var pick=document.createElement("input");pick.type="color";pick.className="swp";pick.value=(curC||def||"#000000").slice(0,7);pick.title="Pick any color";
   pick.oninput=function(){lstate(i).fill=pick.value;changed()};pick.onchange=function(){buildFields();focusField(i)};cr.appendChild(pick);
-  var eb=eyeBtn();eb.onclick=function(){eyedrop(function(c){lstate(i).fill=c;changed();buildFields();focusField(i)})};cr.appendChild(eb);
+  var eb=eyeBtn();eb.onclick=function(){eyedrop(function(c){lstate(i).fill=c;changed();buildFields();if(isPhone()){sel=i;selKind="text";applySel()}else focusField(i)})};cr.appendChild(eb);
   // rotation + alignment
   var rr=document.createElement("div");rr.className="xrow";rr.innerHTML='<span class="xl">Rotate</span>';
   var rm=btn("⟲","Rotate left"),rv=document.createElement("span"),rp=btn("⟳","Rotate right");rv.className="pct";
@@ -2433,8 +2434,12 @@ function keepPast(d){try{if(!d||!CARDS[d.code]||d.past||PAST.some(function(p){re
   db.collection("drafts").doc(id).set(b).catch(function(e){console.error("keep past",e)});PAST.unshift(Object.assign({id:id},b))}catch(e){console.error(e)}}
 function pastYear(t){var d=new Date(t||0);return d.toLocaleDateString("en-PH",{month:"short",year:"numeric"})}
 var pastSkip={};
-function pastMatches(){if(!cur||!octx||!PAST.length)return[];var who=octx.order&&octx.order.customer;
-  return PAST.filter(function(p){return sameCust(p.customer,who)})}
+function pastMatches(){if(!cur||!octx)return[];var who=octx.order&&octx.order.customer,oid=octx.order&&String(octx.order.id),seen={};
+  var out=PAST.filter(function(p){return sameCust(p.customer,who)});out.forEach(function(p){if(p.from)seen[p.from]=1});
+  /* also her other orders that aren't done yet */
+  (drafts||[]).forEach(function(d){if(!d.order||!d.order.id||String(d.order.id)===oid||seen[d.id]||!CARDS[d.code])return;var o=draftOrder(d);if(!o||!sameCust(o.customer,who))return;
+    var v=finalView(d)||d;out.push(Object.assign({},v,{id:"live_"+d.id,from:d.id,code:d.code,customer:o.customer,orderNo:o.no,name:(nameGuess(v)||"").replace(/,(?=\S)/g,", "),when:o.releaseDate||"",savedAt:d.updatedAt||0,unlocked:d.unlocked||{}}))});
+  return out.sort(function(a,b){return (b.savedAt||0)-(a.savedAt||0)})}
 function renderPastBar(){var bar=$("pastBar");if(!bar)return;var was=bar.hidden;renderPastBar0();if(was!==bar.hidden&&isPhone())setTimeout(sizeStage,0)}
 function renderPastBar0(){var bar=$("pastBar");var m=pastMatches();
   if(!m.length||!cur||pastSkip[cur.draftId]){bar.hidden=true;return}
@@ -2538,7 +2543,9 @@ function applyPsDark(){var on=psDark&&!isPhone()&&view==="ed";document.body.clas
 $("psMode").onclick=function(e){var b=e.target.closest("button[data-m]");if(!b)return;psDark=b.dataset.m==="dark";try{localStorage.setItem("b605-psdark",psDark?"1":"0")}catch(_){}applyPsDark()};
 /* eyedropper: tap a spot on the tag to take its color */
 var eyeCb=null;
-function eyedrop(cb){eyeCb=cb;document.body.classList.add("eyeon");toast("Tap a color on the tag")}
+function eyedrop(cb){var back=null;
+  if(document.body.classList.contains("pclean")&&mtool){back=mtool;mtool=null;renderTools();try{sizeStage()}catch(_){}}
+  eyeCb=back?function(c){cb(c);setTimeout(function(){mtool=back;renderTools()},60)}:cb;document.body.classList.add("eyeon");toast("Tap a color on the tag")}
 function eyeEnd(){eyeCb=null;document.body.classList.remove("eyeon")}
 function sampleAt(pt){var c=document.createElement("canvas");TagRender.render(c,cur.card,cur.state,cur.bg,{mode:"card",scale:1});
   var x=Math.max(0,Math.min(c.width-1,Math.round(pt[0]*c.width/cur.card.w))),y=Math.max(0,Math.min(c.height-1,Math.round(pt[1]*c.height/cur.card.h)));
@@ -2562,6 +2569,7 @@ cv.addEventListener("pointerdown",function(e){if(!cur)return;var p0=cardPt(e),k0
   var lj=logoAt(p0);
   if(lj>=0&&!(e.shiftKey||pickMode)){if(selKind!=="logo"||selLogo!==lj)selectLogo(lj);var Lj=cur.state.logos[lj];drag={mode:"logo",j:lj,x:p0[0],y:p0[1],cx:Lj.cx,cy:Lj.cy,moved:false,id:e.pointerId};try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return}
   var p=p0,hd=handleAt(p);
+  if(hd){var h0=hitAt(e);if(h0.i>=0&&h0.i!==sel){var b9=lastInfo[h0.i].box;if(p[0]>=b9[0]&&p[0]<=b9[2]&&p[1]>=b9[1]&&p[1]<=b9[3])hd=null}}
   if(hd){var inf=lastInfo[sel],s0=cur.state.layers[sel]||{},pv=inf.pivot;drag={i:sel,mode:hd,pv:pv,d0:Math.hypot(p[0]-pv[0],p[1]-pv[1])||1,a0:Math.atan2(p[1]-pv[1],p[0]-pv[0]),s0:s0.scale||1,r0:s0.rot||0,moved:true,id:e.pointerId};
     try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return}
   var h=hitAt(e);
